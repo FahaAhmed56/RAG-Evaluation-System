@@ -1,0 +1,3030 @@
+{
+  "run_id": "20261216-184104-5f9d",
+  "created_at": "2026-12-16T18:41:04+00:00",
+  "config": {
+    "retriever": "tfidf",
+    "k": 5,
+    "chunk_strategy": "sentence",
+    "chunk_size": 2,
+    "chunk_overlap": 1,
+    "generator": "extractive"
+  },
+  "label": "tfidf | k=5 | sentence:2/1",
+  "corpus": {
+    "documents": 54,
+    "chunks": 198,
+    "avg_chunk_tokens": 35.3,
+    "min_chunk_tokens": 17,
+    "max_chunk_tokens": 58
+  },
+  "n_questions": 30,
+  "index_build_s": 0.037,
+  "aggregate": {
+    "hit@5": 0.6333,
+    "recall@5": 0.6333,
+    "precision@5": 0.1267,
+    "mrr": 0.5833,
+    "ndcg@5": 0.5964,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.4556,
+    "context_precision": 0.3983,
+    "context_recall": 0.5,
+    "answer_correctness": 0.2972,
+    "ragas_score": 0.5885,
+    "n": 30
+  },
+  "by_type": {
+    "paraphrase": {
+      "hit@5": 0.6333,
+      "recall@5": 0.6333,
+      "precision@5": 0.1267,
+      "mrr": 0.5833,
+      "ndcg@5": 0.5964,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.4556,
+      "context_precision": 0.3983,
+      "context_recall": 0.5,
+      "answer_correctness": 0.2972,
+      "ragas_score": 0.5885,
+      "n": 30
+    }
+  },
+  "latency_ms": {
+    "retrieval_p50": 1.21,
+    "generation_p50": 2.04
+  },
+  "records": [
+    {
+      "qid": "H01",
+      "type": "paraphrase",
+      "question": "How do I ship my app together with everything it needs so it runs the same on any machine?",
+      "reference_answer": "Package the application and its dependencies into a Docker container image, which runs on any machine with the Docker engine.",
+      "relevant_doc_ids": [
+        "D01"
+      ],
+      "answer": "Images are stored in registries such as Docker Hub or Amazon ECR and pulled onto any machine that runs the Docker engine.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.0998,
+          "chunk_id": "D01-C03",
+          "doc_id": "D01",
+          "title": "Docker containers",
+          "text": "Each instruction creates a read-only layer, and layers are cached so that rebuilding an image only repeats the steps that changed. Images are stored in registries such as Docker Hub or Amazon ECR and pulled onto any machine that runs the Docker engine.",
+          "useful": false,
+          "gold_doc": true
+        },
+        {
+          "rank": 2,
+          "score": 0.0737,
+          "chunk_id": "D15-C00",
+          "doc_id": "D15",
+          "title": "Logging with the ELK stack",
+          "text": "The ELK stack combines Elasticsearch, Logstash and Kibana for centralized logging. Logstash ingests logs from many sources, parses and enriches them, and ships them onward.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 3,
+          "score": 0.0729,
+          "chunk_id": "D15-C01",
+          "doc_id": "D15",
+          "title": "Logging with the ELK stack",
+          "text": "Logstash ingests logs from many sources, parses and enriches them, and ships them onward. Elasticsearch stores the documents in an inverted index so that full-text search over billions of log lines stays fast.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.0667,
+          "chunk_id": "D10-C01",
+          "doc_id": "D10",
+          "title": "Terraform infrastructure as code",
+          "text": "The terraform plan command shows what changes will be made, and terraform apply carries them out. Terraform records the real-world resources it manages in a state file.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0627,
+          "chunk_id": "D01-C00",
+          "doc_id": "D01",
+          "title": "Docker containers",
+          "text": "Docker is a platform that packages an application and its dependencies into a container image. A container is a lightweight, isolated process that shares the host operating system kernel, which makes it start in seconds and use far less memory than a virtual machine.",
+          "useful": true,
+          "gold_doc": true
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "Images are stored in registries such as Docker Hub or Amazon ECR and pulled onto any machine that runs the Docker engine",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Images are stored in registries such as Docker Hub or Amazon ECR and pulled onto any machine that runs the Docker engine."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Package the application and its dependencies into a Docker container image, which runs on any machine with the Docker engine",
+          "score": 0.547,
+          "supported": true,
+          "evidence": "Docker is a platform that packages an application and its dependencies into a container image. A container is a lightweight, isolated process that shares the host operating system kernel, which makes it start in seconds and use far less memory than a virtual machine."
+        }
+      ],
+      "scores": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4219,
+        "context_precision": 0.2,
+        "context_recall": 1.0,
+        "answer_correctness": 0.5567
+      },
+      "latency_ms": {
+        "retrieval": 1.27,
+        "generation": 2.24
+      }
+    },
+    {
+      "qid": "H02",
+      "type": "paraphrase",
+      "question": "My image is over a gig because it includes compilers. How do I slim it down?",
+      "reference_answer": "Use a multi-stage build so the compilers stay in the first stage and only the finished artifact is copied into a small base image.",
+      "relevant_doc_ids": [
+        "D02"
+      ],
+      "answer": "A Deployment describes the desired state for a set of identical pods, including the container image and the number of replicas. Google Cloud Run is a serverless platform that runs stateless containers and scales them automatically, including down to zero when there is no traffic.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.1689,
+          "chunk_id": "D39-C00",
+          "doc_id": "D39",
+          "title": "Google Cloud Run",
+          "text": "Google Cloud Run is a serverless platform that runs stateless containers and scales them automatically, including down to zero when there is no traffic. Unlike function-based services, any language or binary can be used as long as it is packaged in a container image that listens on a port.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 2,
+          "score": 0.1312,
+          "chunk_id": "D02-C01",
+          "doc_id": "D02",
+          "title": "Docker multi-stage builds",
+          "text": "The first stage contains compilers and build tools and produces the application artifact. A later stage starts from a small base image, such as alpine or distroless, and copies only the finished artifact using COPY --from.",
+          "useful": true,
+          "gold_doc": true
+        },
+        {
+          "rank": 3,
+          "score": 0.0999,
+          "chunk_id": "D02-C00",
+          "doc_id": "D02",
+          "title": "Docker multi-stage builds",
+          "text": "A multi-stage build uses several FROM statements in one Dockerfile. The first stage contains compilers and build tools and produces the application artifact.",
+          "useful": false,
+          "gold_doc": true
+        },
+        {
+          "rank": 4,
+          "score": 0.0984,
+          "chunk_id": "D03-C01",
+          "doc_id": "D03",
+          "title": "Kubernetes pods and deployments",
+          "text": "The smallest deployable unit in Kubernetes is the pod, which wraps one or more containers that share a network namespace and storage volumes. A Deployment describes the desired state for a set of identical pods, including the container image and the number of replicas.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0953,
+          "chunk_id": "D03-C02",
+          "doc_id": "D03",
+          "title": "Kubernetes pods and deployments",
+          "text": "A Deployment describes the desired state for a set of identical pods, including the container image and the number of replicas. The Deployment controller continuously compares actual state with desired state and creates or deletes pods to close the gap.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "A Deployment describes the desired state for a set of identical pods, including the container image and the number of replicas",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "A Deployment describes the desired state for a set of identical pods, including the container image and the number of replicas."
+        },
+        {
+          "claim": "Google Cloud Run is a serverless platform that runs stateless containers and scales them automatically, including down to zero when there is no traffic",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Google Cloud Run is a serverless platform that runs stateless containers and scales them automatically, including down to zero when there is no traffic."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Use a multi-stage build so the compilers stay in the first stage and only the finished artifact is copied into a small base image",
+          "score": 0.745,
+          "supported": true,
+          "evidence": "The first stage contains compilers and build tools and produces the application artifact. A later stage starts from a small base image, such as alpine or distroless, and copies only the finished artifact using COPY --from."
+        }
+      ],
+      "scores": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5874,
+        "context_precision": 0.5,
+        "context_recall": 1.0,
+        "answer_correctness": 0.0622
+      },
+      "latency_ms": {
+        "retrieval": 1.08,
+        "generation": 2.07
+      }
+    },
+    {
+      "qid": "H03",
+      "type": "paraphrase",
+      "question": "How do I add more copies of my web app automatically when it gets busy?",
+      "reference_answer": "Use the Horizontal Pod Autoscaler, which changes the number of pod replicas based on metrics such as average CPU utilization.",
+      "relevant_doc_ids": [
+        "D05"
+      ],
+      "answer": "A Multi-AZ deployment keeps a synchronous standby in another Availability Zone and fails over automatically, which protects availability rather than adding read capacity.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.1094,
+          "chunk_id": "D41-C01",
+          "doc_id": "D41",
+          "title": "Amazon RDS",
+          "text": "AWS handles patching, backups and hardware. A Multi-AZ deployment keeps a synchronous standby in another Availability Zone and fails over automatically, which protects availability rather than adding read capacity.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 2,
+          "score": 0.1083,
+          "chunk_id": "D41-C02",
+          "doc_id": "D41",
+          "title": "Amazon RDS",
+          "text": "A Multi-AZ deployment keeps a synchronous standby in another Availability Zone and fails over automatically, which protects availability rather than adding read capacity. Read replicas use asynchronous replication to scale reads.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 3,
+          "score": 0.0994,
+          "chunk_id": "D22-C01",
+          "doc_id": "D22",
+          "title": "OAuth 2.0 and JWT",
+          "text": "The authorization code flow, combined with PKCE, is the recommended flow for web and mobile apps. Access tokens are often JSON Web Tokens, or JWTs, which have three base64url-encoded parts: header, payload and signature.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.0872,
+          "chunk_id": "D02-C01",
+          "doc_id": "D02",
+          "title": "Docker multi-stage builds",
+          "text": "The first stage contains compilers and build tools and produces the application artifact. A later stage starts from a small base image, such as alpine or distroless, and copies only the finished artifact using COPY --from.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0817,
+          "chunk_id": "D02-C02",
+          "doc_id": "D02",
+          "title": "Docker multi-stage builds",
+          "text": "A later stage starts from a small base image, such as alpine or distroless, and copies only the finished artifact using COPY --from. The result is a much smaller final image with fewer packages, which reduces download time and the attack surface.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "A Multi-AZ deployment keeps a synchronous standby in another Availability Zone and fails over automatically, which protects availability rather than adding read capacity",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "A Multi-AZ deployment keeps a synchronous standby in another Availability Zone and fails over automatically, which protects availability rather than adding read capacity."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Use the Horizontal Pod Autoscaler, which changes the number of pod replicas based on metrics such as average CPU utilization",
+          "score": 0.077,
+          "supported": false,
+          "evidence": "Read replicas use asynchronous replication to scale reads."
+        }
+      ],
+      "scores": {
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "precision@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.3212,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "answer_correctness": 0.0137
+      },
+      "latency_ms": {
+        "retrieval": 1.21,
+        "generation": 2.23
+      }
+    },
+    {
+      "qid": "H04",
+      "type": "paraphrase",
+      "question": "Where should I put old backups I almost never read, to pay as little as possible?",
+      "reference_answer": "Use a low-cost archival class such as S3 Glacier, optionally moved there automatically by lifecycle rules.",
+      "relevant_doc_ids": [
+        "D06"
+      ],
+      "answer": "Resources are identified by URLs and manipulated with standard methods: GET reads, POST creates, PUT replaces, PATCH partially updates and DELETE removes. Automated backups allow point-in-time recovery within the retention period.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.1375,
+          "chunk_id": "D41-C03",
+          "doc_id": "D41",
+          "title": "Amazon RDS",
+          "text": "Read replicas use asynchronous replication to scale reads. Automated backups allow point-in-time recovery within the retention period.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 2,
+          "score": 0.1248,
+          "chunk_id": "D21-C01",
+          "doc_id": "D21",
+          "title": "REST API design",
+          "text": "Resources are identified by URLs and manipulated with standard methods: GET reads, POST creates, PUT replaces, PATCH partially updates and DELETE removes. GET, PUT and DELETE are idempotent, meaning repeating the same request has the same effect as sending it once.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 3,
+          "score": 0.0963,
+          "chunk_id": "D41-C01",
+          "doc_id": "D41",
+          "title": "Amazon RDS",
+          "text": "AWS handles patching, backups and hardware. A Multi-AZ deployment keeps a synchronous standby in another Availability Zone and fails over automatically, which protects availability rather than adding read capacity.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.0891,
+          "chunk_id": "D21-C00",
+          "doc_id": "D21",
+          "title": "REST API design",
+          "text": "REST is an architectural style for APIs built on HTTP. Resources are identified by URLs and manipulated with standard methods: GET reads, POST creates, PUT replaces, PATCH partially updates and DELETE removes.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0824,
+          "chunk_id": "D50-C00",
+          "doc_id": "D50",
+          "title": "Incident management",
+          "text": "Incident management is the process of restoring service as quickly as possible when something breaks. An on-call engineer is paged, an incident commander coordinates the response, and updates are posted to a status page.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "Resources are identified by URLs and manipulated with standard methods: GET reads, POST creates, PUT replaces, PATCH partially updates and DELETE removes",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Resources are identified by URLs and manipulated with standard methods: GET reads, POST creates, PUT replaces, PATCH partially updates and DELETE removes."
+        },
+        {
+          "claim": "Automated backups allow point-in-time recovery within the retention period",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Automated backups allow point-in-time recovery within the retention period."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Use a low-cost archival class such as S3 Glacier, optionally moved there automatically by lifecycle rules",
+          "score": 0.077,
+          "supported": false,
+          "evidence": "A Multi-AZ deployment keeps a synchronous standby in another Availability Zone and fails over automatically, which protects availability rather than adding read capacity."
+        }
+      ],
+      "scores": {
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "precision@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5328,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "answer_correctness": 0.007
+      },
+      "latency_ms": {
+        "retrieval": 1.2,
+        "generation": 2.1
+      }
+    },
+    {
+      "qid": "H05",
+      "type": "paraphrase",
+      "question": "What's the cheapest way to get compute if my batch jobs can tolerate being killed?",
+      "reference_answer": "Spot Instances use spare capacity at discounts of up to 90 percent but can be interrupted with a two minute warning.",
+      "relevant_doc_ids": [
+        "D07"
+      ],
+      "answer": "Jobs are grouped into stages that run in order, and jobs in the same stage run in parallel.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.0949,
+          "chunk_id": "D46-C00",
+          "doc_id": "D46",
+          "title": "GitLab CI and Jenkins",
+          "text": "GitLab CI pipelines are defined in a .gitlab-ci.yml file at the root of the repository and executed by GitLab Runners. Jobs are grouped into stages that run in order, and jobs in the same stage run in parallel.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 2,
+          "score": 0.0948,
+          "chunk_id": "D21-C01",
+          "doc_id": "D21",
+          "title": "REST API design",
+          "text": "Resources are identified by URLs and manipulated with standard methods: GET reads, POST creates, PUT replaces, PATCH partially updates and DELETE removes. GET, PUT and DELETE are idempotent, meaning repeating the same request has the same effect as sending it once.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 3,
+          "score": 0.0923,
+          "chunk_id": "D46-C01",
+          "doc_id": "D46",
+          "title": "GitLab CI and Jenkins",
+          "text": "Jobs are grouped into stages that run in order, and jobs in the same stage run in parallel. Jenkins is a self-hosted automation server; pipelines are written as a Jenkinsfile in Groovy syntax and the platform is extended through a large ecosystem of plugins.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.0908,
+          "chunk_id": "D12-C03",
+          "doc_id": "D12",
+          "title": "GitHub Actions",
+          "text": "Each workflow contains jobs that run on runners, and each job contains steps that either run shell commands or use reusable actions from the marketplace, such as actions/checkout. Jobs run in parallel by default unless one declares a dependency with the needs keyword.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0777,
+          "chunk_id": "D04-C00",
+          "doc_id": "D04",
+          "title": "Kubernetes services",
+          "text": "Pods in Kubernetes are ephemeral and receive new IP addresses when they are recreated, so clients need a stable way to reach them. A Service provides a fixed virtual IP and DNS name and load-balances traffic across all pods that match its label selector.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "Jobs are grouped into stages that run in order, and jobs in the same stage run in parallel",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Jobs are grouped into stages that run in order, and jobs in the same stage run in parallel."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Spot Instances use spare capacity at discounts of up to 90 percent but can be interrupted with a two minute warning",
+          "score": 0.0,
+          "supported": false,
+          "evidence": ""
+        }
+      ],
+      "scores": {
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "precision@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.2742,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "answer_correctness": 0.0045
+      },
+      "latency_ms": {
+        "retrieval": 1.25,
+        "generation": 2.06
+      }
+    },
+    {
+      "qid": "H06",
+      "type": "paraphrase",
+      "question": "Can I run code when a file lands in my bucket without keeping a machine on?",
+      "reference_answer": "Yes, AWS Lambda can be triggered by an S3 upload and runs code without provisioning servers.",
+      "relevant_doc_ids": [
+        "D08"
+      ],
+      "answer": "Images are built from a Dockerfile, a text file that lists instructions such as FROM, COPY, RUN and CMD. Terraform records the real-world resources it manages in a state file.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.1474,
+          "chunk_id": "D10-C02",
+          "doc_id": "D10",
+          "title": "Terraform infrastructure as code",
+          "text": "Terraform records the real-world resources it manages in a state file. In teams the state is usually stored remotely, for example in an S3 bucket with a DynamoDB table used for state locking, so that two people cannot apply changes at the same time.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 2,
+          "score": 0.1326,
+          "chunk_id": "D01-C01",
+          "doc_id": "D01",
+          "title": "Docker containers",
+          "text": "A container is a lightweight, isolated process that shares the host operating system kernel, which makes it start in seconds and use far less memory than a virtual machine. Images are built from a Dockerfile, a text file that lists instructions such as FROM, COPY, RUN and CMD.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 3,
+          "score": 0.1029,
+          "chunk_id": "D10-C01",
+          "doc_id": "D10",
+          "title": "Terraform infrastructure as code",
+          "text": "The terraform plan command shows what changes will be made, and terraform apply carries them out. Terraform records the real-world resources it manages in a state file.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.1016,
+          "chunk_id": "D46-C00",
+          "doc_id": "D46",
+          "title": "GitLab CI and Jenkins",
+          "text": "GitLab CI pipelines are defined in a .gitlab-ci.yml file at the root of the repository and executed by GitLab Runners. Jobs are grouped into stages that run in order, and jobs in the same stage run in parallel.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0943,
+          "chunk_id": "D10-C03",
+          "doc_id": "D10",
+          "title": "Terraform infrastructure as code",
+          "text": "In teams the state is usually stored remotely, for example in an S3 bucket with a DynamoDB table used for state locking, so that two people cannot apply changes at the same time. Providers are plugins that let Terraform talk to AWS, Azure, Google Cloud and many other platforms.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "Images are built from a Dockerfile, a text file that lists instructions such as FROM, COPY, RUN and CMD",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Images are built from a Dockerfile, a text file that lists instructions such as FROM, COPY, RUN and CMD."
+        },
+        {
+          "claim": "Terraform records the real-world resources it manages in a state file",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Terraform records the real-world resources it manages in a state file."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Yes, AWS Lambda can be triggered by an S3 upload and runs code without provisioning servers",
+          "score": 0.136,
+          "supported": false,
+          "evidence": "In teams the state is usually stored remotely, for example in an S3 bucket with a DynamoDB table used for state locking, so that two people cannot apply changes at the same time. Providers are plugins that let Terraform talk to AWS, Azure, Google Cloud and many other platforms."
+        }
+      ],
+      "scores": {
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "precision@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4443,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "answer_correctness": 0.021
+      },
+      "latency_ms": {
+        "retrieval": 1.21,
+        "generation": 2.09
+      }
+    },
+    {
+      "qid": "H07",
+      "type": "paraphrase",
+      "question": "A colleague's account has full admin rights but only needs to read one bucket. What rule is being broken?",
+      "reference_answer": "The principle of least privilege, which means granting only the permissions required for a task.",
+      "relevant_doc_ids": [
+        "D09"
+      ],
+      "answer": "Blobs are stored in containers inside a storage account. Azure Blob Storage is Microsoft's object storage service for unstructured data.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.1309,
+          "chunk_id": "D38-C00",
+          "doc_id": "D38",
+          "title": "Azure Blob Storage",
+          "text": "Azure Blob Storage is Microsoft's object storage service for unstructured data. Blobs are stored in containers inside a storage account.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 2,
+          "score": 0.1096,
+          "chunk_id": "D09-C00",
+          "doc_id": "D09",
+          "title": "AWS IAM",
+          "text": "AWS Identity and Access Management, IAM, controls who can do what in an AWS account. Users represent people, roles represent identities that can be assumed by services or applications, and groups collect users that need the same permissions.",
+          "useful": false,
+          "gold_doc": true
+        },
+        {
+          "rank": 3,
+          "score": 0.0873,
+          "chunk_id": "D40-C01",
+          "doc_id": "D40",
+          "title": "Amazon DynamoDB",
+          "text": "Every table needs a partition key, and may also have a sort key. Capacity can be provisioned in read and write capacity units or billed on demand per request.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.0706,
+          "chunk_id": "D06-C00",
+          "doc_id": "D06",
+          "title": "Amazon S3 storage",
+          "text": "Amazon Simple Storage Service, known as S3, is an object storage service where data is stored as objects inside buckets. Each object can be up to five terabytes in size.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0647,
+          "chunk_id": "D38-C01",
+          "doc_id": "D38",
+          "title": "Azure Blob Storage",
+          "text": "Blobs are stored in containers inside a storage account. Access tiers include Hot for frequently used data, Cool and Cold for data accessed rarely, and Archive for long-term retention with retrieval times of hours.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "Blobs are stored in containers inside a storage account",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Blobs are stored in containers inside a storage account."
+        },
+        {
+          "claim": "Azure Blob Storage is Microsoft's object storage service for unstructured data",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Azure Blob Storage is Microsoft's object storage service for unstructured data."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "The principle of least privilege, which means granting only the permissions required for a task",
+          "score": 0.101,
+          "supported": false,
+          "evidence": "Users represent people, roles represent identities that can be assumed by services or applications, and groups collect users that need the same permissions."
+        }
+      ],
+      "scores": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.2973,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "answer_correctness": 0.0027
+      },
+      "latency_ms": {
+        "retrieval": 1.24,
+        "generation": 2.04
+      }
+    },
+    {
+      "qid": "H08",
+      "type": "paraphrase",
+      "question": "How do I describe my servers and networks in code and review the changes before they happen?",
+      "reference_answer": "Use Terraform: define resources in HCL configuration and run terraform plan to preview changes before terraform apply.",
+      "relevant_doc_ids": [
+        "D10"
+      ],
+      "answer": "Terraform is an infrastructure as code tool from HashiCorp that defines cloud resources in configuration files written in HCL. The terraform plan command shows what changes will be made, and terraform apply carries them out.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.1284,
+          "chunk_id": "D10-C00",
+          "doc_id": "D10",
+          "title": "Terraform infrastructure as code",
+          "text": "Terraform is an infrastructure as code tool from HashiCorp that defines cloud resources in configuration files written in HCL. The terraform plan command shows what changes will be made, and terraform apply carries them out.",
+          "useful": true,
+          "gold_doc": true
+        },
+        {
+          "rank": 2,
+          "score": 0.1113,
+          "chunk_id": "D10-C01",
+          "doc_id": "D10",
+          "title": "Terraform infrastructure as code",
+          "text": "The terraform plan command shows what changes will be made, and terraform apply carries them out. Terraform records the real-world resources it manages in a state file.",
+          "useful": false,
+          "gold_doc": true
+        },
+        {
+          "rank": 3,
+          "score": 0.0939,
+          "chunk_id": "D10-C02",
+          "doc_id": "D10",
+          "title": "Terraform infrastructure as code",
+          "text": "Terraform records the real-world resources it manages in a state file. In teams the state is usually stored remotely, for example in an S3 bucket with a DynamoDB table used for state locking, so that two people cannot apply changes at the same time.",
+          "useful": false,
+          "gold_doc": true
+        },
+        {
+          "rank": 4,
+          "score": 0.0862,
+          "chunk_id": "D10-C03",
+          "doc_id": "D10",
+          "title": "Terraform infrastructure as code",
+          "text": "In teams the state is usually stored remotely, for example in an S3 bucket with a DynamoDB table used for state locking, so that two people cannot apply changes at the same time. Providers are plugins that let Terraform talk to AWS, Azure, Google Cloud and many other platforms.",
+          "useful": false,
+          "gold_doc": true
+        },
+        {
+          "rank": 5,
+          "score": 0.0852,
+          "chunk_id": "D03-C00",
+          "doc_id": "D03",
+          "title": "Kubernetes pods and deployments",
+          "text": "Kubernetes is an open-source system for orchestrating containers across a cluster of machines. The smallest deployable unit in Kubernetes is the pod, which wraps one or more containers that share a network namespace and storage volumes.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "Terraform is an infrastructure as code tool from HashiCorp that defines cloud resources in configuration files written in HCL",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Terraform is an infrastructure as code tool from HashiCorp that defines cloud resources in configuration files written in HCL."
+        },
+        {
+          "claim": "The terraform plan command shows what changes will be made, and terraform apply carries them out",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "The terraform plan command shows what changes will be made, and terraform apply carries them out."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Use Terraform: define resources in HCL configuration and run terraform plan to preview changes before terraform apply",
+          "score": 0.633,
+          "supported": true,
+          "evidence": "Terraform is an infrastructure as code tool from HashiCorp that defines cloud resources in configuration files written in HCL. The terraform plan command shows what changes will be made, and terraform apply carries them out."
+        }
+      ],
+      "scores": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.3489,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.6526
+      },
+      "latency_ms": {
+        "retrieval": 1.25,
+        "generation": 2.07
+      }
+    },
+    {
+      "qid": "H09",
+      "type": "paraphrase",
+      "question": "How can I switch everyone back to the old version instantly if the new one breaks?",
+      "reference_answer": "Use a blue-green deployment, where rollback is simply switching the router back to the old (blue) environment.",
+      "relevant_doc_ids": [
+        "D13"
+      ],
+      "answer": "Blue serves live traffic while green receives the new version; after testing, the router switches all traffic to green, and rollback is simply switching back to blue. If error rates and latency stay healthy, the share is increased step by step until the new version serves everyone.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.2146,
+          "chunk_id": "D13-C01",
+          "doc_id": "D13",
+          "title": "Blue-green and canary deployments",
+          "text": "Blue serves live traffic while green receives the new version; after testing, the router switches all traffic to green, and rollback is simply switching back to blue. A canary deployment instead sends a small share of traffic, such as five percent, to the new version first.",
+          "useful": true,
+          "gold_doc": true
+        },
+        {
+          "rank": 2,
+          "score": 0.1947,
+          "chunk_id": "D13-C00",
+          "doc_id": "D13",
+          "title": "Blue-green and canary deployments",
+          "text": "Blue-green deployment keeps two identical production environments. Blue serves live traffic while green receives the new version; after testing, the router switches all traffic to green, and rollback is simply switching back to blue.",
+          "useful": true,
+          "gold_doc": true
+        },
+        {
+          "rank": 3,
+          "score": 0.1665,
+          "chunk_id": "D13-C03",
+          "doc_id": "D13",
+          "title": "Blue-green and canary deployments",
+          "text": "If error rates and latency stay healthy, the share is increased step by step until the new version serves everyone. Canary releases limit the blast radius of a bad release, while blue-green releases give instant rollback.",
+          "useful": false,
+          "gold_doc": true
+        },
+        {
+          "rank": 4,
+          "score": 0.1543,
+          "chunk_id": "D13-C02",
+          "doc_id": "D13",
+          "title": "Blue-green and canary deployments",
+          "text": "A canary deployment instead sends a small share of traffic, such as five percent, to the new version first. If error rates and latency stay healthy, the share is increased step by step until the new version serves everyone.",
+          "useful": false,
+          "gold_doc": true
+        },
+        {
+          "rank": 5,
+          "score": 0.0846,
+          "chunk_id": "D35-C02",
+          "doc_id": "D35",
+          "title": "Helm charts",
+          "text": "Installing a chart creates a release, and helm upgrade applies a new version of the chart or new values. If an upgrade goes wrong, helm rollback returns the release to a previous revision.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "Blue serves live traffic",
+          "score": 0.817,
+          "supported": true,
+          "evidence": "Blue serves live traffic while green receives the new version; after testing, the router switches all traffic to green, and rollback is simply switching back to blue."
+        },
+        {
+          "claim": "green receives the new version",
+          "score": 0.808,
+          "supported": true,
+          "evidence": "Blue serves live traffic while green receives the new version; after testing, the router switches all traffic to green, and rollback is simply switching back to blue."
+        },
+        {
+          "claim": "after testing, the router switches all traffic to green, and rollback is simply switching back to blue",
+          "score": 0.939,
+          "supported": true,
+          "evidence": "Blue serves live traffic while green receives the new version; after testing, the router switches all traffic to green, and rollback is simply switching back to blue."
+        },
+        {
+          "claim": "If error rates and latency stay healthy, the share is increased step by step until the new version serves everyone",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "If error rates and latency stay healthy, the share is increased step by step until the new version serves everyone."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Use a blue-green deployment, where rollback is simply switching the router back to the old (blue) environment",
+          "score": 0.769,
+          "supported": true,
+          "evidence": "Blue-green deployment keeps two identical production environments. Blue serves live traffic while green receives the new version; after testing, the router switches all traffic to green, and rollback is simply switching back to blue."
+        }
+      ],
+      "scores": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7542,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.4632
+      },
+      "latency_ms": {
+        "retrieval": 1.13,
+        "generation": 2.18
+      }
+    },
+    {
+      "qid": "H10",
+      "type": "paraphrase",
+      "question": "How do I get a Slack message when CPU stays too high?",
+      "reference_answer": "Define a Prometheus alerting rule; firing alerts are sent to Alertmanager, which routes them to Slack.",
+      "relevant_doc_ids": [
+        "D14"
+      ],
+      "answer": "By default it targets average CPU utilization, for example keeping pods at 70 percent CPU, and it can also use memory or custom metrics.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.0952,
+          "chunk_id": "D05-C01",
+          "doc_id": "D05",
+          "title": "Kubernetes autoscaling",
+          "text": "By default it targets average CPU utilization, for example keeping pods at 70 percent CPU, and it can also use memory or custom metrics. The HPA reads metrics from the metrics-server roughly every fifteen seconds.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 2,
+          "score": 0.085,
+          "chunk_id": "D05-C00",
+          "doc_id": "D05",
+          "title": "Kubernetes autoscaling",
+          "text": "The Horizontal Pod Autoscaler, or HPA, changes the number of pod replicas in a Deployment based on observed metrics. By default it targets average CPU utilization, for example keeping pods at 70 percent CPU, and it can also use memory or custom metrics.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 3,
+          "score": 0.0846,
+          "chunk_id": "D21-C01",
+          "doc_id": "D21",
+          "title": "REST API design",
+          "text": "Resources are identified by URLs and manipulated with standard methods: GET reads, POST creates, PUT replaces, PATCH partially updates and DELETE removes. GET, PUT and DELETE are idempotent, meaning repeating the same request has the same effect as sending it once.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.0789,
+          "chunk_id": "D30-C03",
+          "doc_id": "D30",
+          "title": "Retrieval metrics",
+          "text": "Mean reciprocal rank, MRR, averages one divided by the rank of the first relevant result. Normalized discounted cumulative gain, nDCG, rewards relevant documents more when they appear higher in the list.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0736,
+          "chunk_id": "D20-C02",
+          "doc_id": "D20",
+          "title": "Message queues and Kafka",
+          "text": "Messages inside a partition are strictly ordered and identified by an offset. Consumers in the same consumer group share the partitions of a topic, so each message is processed by only one member of the group.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "By default it targets average CPU utilization, for example keeping pods at 70 percent CPU, and it can also use memory or custom metrics",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "By default it targets average CPU utilization, for example keeping pods at 70 percent CPU, and it can also use memory or custom metrics."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Define a Prometheus alerting rule",
+          "score": 0.0,
+          "supported": false,
+          "evidence": ""
+        },
+        {
+          "claim": "firing alerts are sent to Alertmanager, which routes them to Slack",
+          "score": 0.0,
+          "supported": false,
+          "evidence": ""
+        }
+      ],
+      "scores": {
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "precision@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.2855,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "answer_correctness": 0.0058
+      },
+      "latency_ms": {
+        "retrieval": 1.36,
+        "generation": 2.31
+      }
+    },
+    {
+      "qid": "H11",
+      "type": "paraphrase",
+      "question": "We keep breaking our uptime promise. When should we stop shipping new features?",
+      "reference_answer": "When the error budget (one minus the SLO) is spent, teams pause feature releases and focus on reliability work.",
+      "relevant_doc_ids": [
+        "D16"
+      ],
+      "answer": "A cold start happens when Lambda must create a new execution environment, which adds latency to the first request; provisioned concurrency keeps environments warm to avoid this. Many teams replace Logstash with Beats, lightweight shippers such as Filebeat, which uses fewer resources on each host.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.0881,
+          "chunk_id": "D15-C03",
+          "doc_id": "D15",
+          "title": "Logging with the ELK stack",
+          "text": "Kibana is the web interface for searching logs and building visualizations. Many teams replace Logstash with Beats, lightweight shippers such as Filebeat, which uses fewer resources on each host.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 2,
+          "score": 0.0804,
+          "chunk_id": "D16-C02",
+          "doc_id": "D16",
+          "title": "Site reliability engineering SLOs",
+          "text": "An SLO is the target for that indicator, for example 99.9 percent of requests succeed over 30 days. An SLA is a contract with customers that specifies penalties if the promise is missed.",
+          "useful": false,
+          "gold_doc": true
+        },
+        {
+          "rank": 3,
+          "score": 0.0739,
+          "chunk_id": "D08-C03",
+          "doc_id": "D08",
+          "title": "AWS Lambda",
+          "text": "The maximum execution time for a single invocation is fifteen minutes. A cold start happens when Lambda must create a new execution environment, which adds latency to the first request; provisioned concurrency keeps environments warm to avoid this.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.0737,
+          "chunk_id": "D13-C00",
+          "doc_id": "D13",
+          "title": "Blue-green and canary deployments",
+          "text": "Blue-green deployment keeps two identical production environments. Blue serves live traffic while green receives the new version; after testing, the router switches all traffic to green, and rollback is simply switching back to blue.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0729,
+          "chunk_id": "D50-C00",
+          "doc_id": "D50",
+          "title": "Incident management",
+          "text": "Incident management is the process of restoring service as quickly as possible when something breaks. An on-call engineer is paged, an incident commander coordinates the response, and updates are posted to a status page.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "A cold start happens when Lambda must create a new execution environment, which adds latency to the first request",
+          "score": 0.934,
+          "supported": true,
+          "evidence": "A cold start happens when Lambda must create a new execution environment, which adds latency to the first request; provisioned concurrency keeps environments warm to avoid this."
+        },
+        {
+          "claim": "provisioned concurrency keeps environments warm to avoid this",
+          "score": 0.857,
+          "supported": true,
+          "evidence": "A cold start happens when Lambda must create a new execution environment, which adds latency to the first request; provisioned concurrency keeps environments warm to avoid this."
+        },
+        {
+          "claim": "Many teams replace Logstash with Beats, lightweight shippers such as Filebeat, which uses fewer resources on each host",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Many teams replace Logstash with Beats, lightweight shippers such as Filebeat, which uses fewer resources on each host."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "When the error budget (one minus the SLO) is spent, teams pause feature releases and focus on reliability work",
+          "score": 0.073,
+          "supported": false,
+          "evidence": "An SLO is the target for that indicator, for example 99.9 percent of requests succeed over 30 days."
+        }
+      ],
+      "scores": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4341,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "answer_correctness": 0.0385
+      },
+      "latency_ms": {
+        "retrieval": 1.3,
+        "generation": 2.26
+      }
+    },
+    {
+      "qid": "H12",
+      "type": "paraphrase",
+      "question": "My lookup on a column is slow even though the table is not huge. What should I check?",
+      "reference_answer": "Run EXPLAIN ANALYZE to see whether a sequential scan or an index scan was used, and add a suitable index such as a B-tree.",
+      "relevant_doc_ids": [
+        "D17"
+      ],
+      "answer": "Every table needs a partition key, and may also have a sort key. Kafka retains messages for a configurable period, seven days by default, even after they have been consumed.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.0958,
+          "chunk_id": "D20-C03",
+          "doc_id": "D20",
+          "title": "Message queues and Kafka",
+          "text": "Consumers in the same consumer group share the partitions of a topic, so each message is processed by only one member of the group. Kafka retains messages for a configurable period, seven days by default, even after they have been consumed.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 2,
+          "score": 0.0808,
+          "chunk_id": "D40-C01",
+          "doc_id": "D40",
+          "title": "Amazon DynamoDB",
+          "text": "Every table needs a partition key, and may also have a sort key. Capacity can be provisioned in read and write capacity units or billed on demand per request.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 3,
+          "score": 0.0696,
+          "chunk_id": "D40-C00",
+          "doc_id": "D40",
+          "title": "Amazon DynamoDB",
+          "text": "Amazon DynamoDB is a fully managed NoSQL key-value and document database that delivers single-digit millisecond latency at any scale. Every table needs a partition key, and may also have a sort key.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.0684,
+          "chunk_id": "D48-C02",
+          "doc_id": "D48",
+          "title": "Grafana Loki",
+          "text": "Logs are queried with LogQL from Grafana dashboards. The trade-off is lower storage and operating cost in exchange for slower searches over unindexed text.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0657,
+          "chunk_id": "D10-C02",
+          "doc_id": "D10",
+          "title": "Terraform infrastructure as code",
+          "text": "Terraform records the real-world resources it manages in a state file. In teams the state is usually stored remotely, for example in an S3 bucket with a DynamoDB table used for state locking, so that two people cannot apply changes at the same time.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "Every table needs a partition key, and may also have a sort key",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Every table needs a partition key, and may also have a sort key."
+        },
+        {
+          "claim": "Kafka retains messages for a configurable period, seven days by default, even after they have been consumed",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Kafka retains messages for a configurable period, seven days by default, even after they have been consumed."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Run EXPLAIN ANALYZE to see whether a sequential scan or an index scan was used, and add a suitable index such as a B-tree",
+          "score": 0.0,
+          "supported": false,
+          "evidence": ""
+        }
+      ],
+      "scores": {
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "precision@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.3603,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "answer_correctness": 0.0117
+      },
+      "latency_ms": {
+        "retrieval": 1.29,
+        "generation": 2.31
+      }
+    },
+    {
+      "qid": "H13",
+      "type": "paraphrase",
+      "question": "Reports run on a copy of my database show data that is a few seconds old. Why?",
+      "reference_answer": "That is replication lag: the delay between a write on the primary and its appearance on a replica, typical of asynchronous read replicas.",
+      "relevant_doc_ids": [
+        "D18"
+      ],
+      "answer": "Replication copies data from a primary database to one or more replicas.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.1526,
+          "chunk_id": "D18-C00",
+          "doc_id": "D18",
+          "title": "Database replication",
+          "text": "Replication copies data from a primary database to one or more replicas. With synchronous replication the primary waits for a replica to confirm each write, which guarantees no data loss on failover but adds latency.",
+          "useful": false,
+          "gold_doc": true
+        },
+        {
+          "rank": 2,
+          "score": 0.1129,
+          "chunk_id": "D18-C03",
+          "doc_id": "D18",
+          "title": "Database replication",
+          "text": "Read replicas offload read-heavy traffic such as reporting queries. Replication lag is the delay between a write on the primary and its appearance on a replica.",
+          "useful": true,
+          "gold_doc": true
+        },
+        {
+          "rank": 3,
+          "score": 0.1051,
+          "chunk_id": "D18-C02",
+          "doc_id": "D18",
+          "title": "Database replication",
+          "text": "With asynchronous replication the primary does not wait, so writes are faster but the most recent transactions can be lost if the primary fails. Read replicas offload read-heavy traffic such as reporting queries.",
+          "useful": false,
+          "gold_doc": true
+        },
+        {
+          "rank": 4,
+          "score": 0.1041,
+          "chunk_id": "D01-C01",
+          "doc_id": "D01",
+          "title": "Docker containers",
+          "text": "A container is a lightweight, isolated process that shares the host operating system kernel, which makes it start in seconds and use far less memory than a virtual machine. Images are built from a Dockerfile, a text file that lists instructions such as FROM, COPY, RUN and CMD.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0736,
+          "chunk_id": "D01-C02",
+          "doc_id": "D01",
+          "title": "Docker containers",
+          "text": "Images are built from a Dockerfile, a text file that lists instructions such as FROM, COPY, RUN and CMD. Each instruction creates a read-only layer, and layers are cached so that rebuilding an image only repeats the steps that changed.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "Replication copies data from a primary database to one or more replicas",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Replication copies data from a primary database to one or more replicas."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "That is replication lag: the delay between a write on the primary and its appearance on a replica, typical of asynchronous read replicas",
+          "score": 0.777,
+          "supported": true,
+          "evidence": "Read replicas offload read-heavy traffic such as reporting queries. Replication lag is the delay between a write on the primary and its appearance on a replica."
+        }
+      ],
+      "scores": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4944,
+        "context_precision": 0.5,
+        "context_recall": 1.0,
+        "answer_correctness": 0.5089
+      },
+      "latency_ms": {
+        "retrieval": 1.31,
+        "generation": 2.07
+      }
+    },
+    {
+      "qid": "H14",
+      "type": "paraphrase",
+      "question": "How do I stop my database being hammered by the same reads over and over?",
+      "reference_answer": "Put a cache such as Redis in front of it using the cache-aside pattern: check the cache first and load from the database only on a miss.",
+      "relevant_doc_ids": [
+        "D19"
+      ],
+      "answer": "Replication copies data from a primary database to one or more replicas. Read replicas offload read-heavy traffic such as reporting queries.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.1789,
+          "chunk_id": "D18-C03",
+          "doc_id": "D18",
+          "title": "Database replication",
+          "text": "Read replicas offload read-heavy traffic such as reporting queries. Replication lag is the delay between a write on the primary and its appearance on a replica.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 2,
+          "score": 0.1665,
+          "chunk_id": "D18-C02",
+          "doc_id": "D18",
+          "title": "Database replication",
+          "text": "With asynchronous replication the primary does not wait, so writes are faster but the most recent transactions can be lost if the primary fails. Read replicas offload read-heavy traffic such as reporting queries.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 3,
+          "score": 0.153,
+          "chunk_id": "D18-C00",
+          "doc_id": "D18",
+          "title": "Database replication",
+          "text": "Replication copies data from a primary database to one or more replicas. With synchronous replication the primary waits for a replica to confirm each write, which guarantees no data loss on failover but adds latency.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.1445,
+          "chunk_id": "D32-C00",
+          "doc_id": "D32",
+          "title": "Vector databases",
+          "text": "A vector database stores embedding vectors together with metadata and answers similarity queries. Examples include Pinecone, Weaviate, Milvus, Qdrant and Chroma, while FAISS is a library rather than a full database.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.1342,
+          "chunk_id": "D41-C02",
+          "doc_id": "D41",
+          "title": "Amazon RDS",
+          "text": "A Multi-AZ deployment keeps a synchronous standby in another Availability Zone and fails over automatically, which protects availability rather than adding read capacity. Read replicas use asynchronous replication to scale reads.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "Replication copies data from a primary database to one or more replicas",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Replication copies data from a primary database to one or more replicas."
+        },
+        {
+          "claim": "Read replicas offload read-heavy traffic such as reporting queries",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Read replicas offload read-heavy traffic such as reporting queries."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Put a cache such as Redis in front of it using the cache-aside pattern: check the cache first and load from the database only on a miss",
+          "score": 0.074,
+          "supported": false,
+          "evidence": "Replication copies data from a primary database to one or more replicas."
+        }
+      ],
+      "scores": {
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "precision@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4853,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "answer_correctness": 0.0764
+      },
+      "latency_ms": {
+        "retrieval": 1.24,
+        "generation": 2.05
+      }
+    },
+    {
+      "qid": "H15",
+      "type": "paraphrase",
+      "question": "Is it safe to send the same update call twice if the network timed out?",
+      "reference_answer": "It is safe for idempotent methods such as PUT and DELETE, where repeating the request has the same effect as sending it once.",
+      "relevant_doc_ids": [
+        "D21"
+      ],
+      "answer": "Indexes speed up reads but slow down writes, because every insert and update must also update each index. The smallest deployable unit in Kubernetes is the pod, which wraps one or more containers that share a network namespace and storage volumes.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.1637,
+          "chunk_id": "D17-C03",
+          "doc_id": "D17",
+          "title": "PostgreSQL indexing",
+          "text": "The EXPLAIN ANALYZE command shows the actual query plan and timing, revealing whether a sequential scan or an index scan was used. Indexes speed up reads but slow down writes, because every insert and update must also update each index.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 2,
+          "score": 0.0689,
+          "chunk_id": "D47-C01",
+          "doc_id": "D47",
+          "title": "Ansible configuration management",
+          "text": "Modules perform actions such as installing packages or copying files, and are designed to be idempotent so that running a playbook twice leaves the system in the same state. Inventories list the hosts to manage.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 3,
+          "score": 0.0671,
+          "chunk_id": "D03-C00",
+          "doc_id": "D03",
+          "title": "Kubernetes pods and deployments",
+          "text": "Kubernetes is an open-source system for orchestrating containers across a cluster of machines. The smallest deployable unit in Kubernetes is the pod, which wraps one or more containers that share a network namespace and storage volumes.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.0633,
+          "chunk_id": "D03-C01",
+          "doc_id": "D03",
+          "title": "Kubernetes pods and deployments",
+          "text": "The smallest deployable unit in Kubernetes is the pod, which wraps one or more containers that share a network namespace and storage volumes. A Deployment describes the desired state for a set of identical pods, including the container image and the number of replicas.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0607,
+          "chunk_id": "D06-C01",
+          "doc_id": "D06",
+          "title": "Amazon S3 storage",
+          "text": "Each object can be up to five terabytes in size. S3 is designed for 99.999999999 percent durability, often called eleven nines, by storing data redundantly across multiple Availability Zones.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "Indexes speed up reads but slow down writes, because every insert and update must also update each index",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Indexes speed up reads but slow down writes, because every insert and update must also update each index."
+        },
+        {
+          "claim": "The smallest deployable unit in Kubernetes is the pod, which wraps one or more containers that share a network namespace and storage volumes",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "The smallest deployable unit in Kubernetes is the pod, which wraps one or more containers that share a network namespace and storage volumes."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "It is safe for idempotent methods such as PUT and DELETE, where repeating the request has the same effect as sending it once",
+          "score": 0.09,
+          "supported": false,
+          "evidence": "Modules perform actions such as installing packages or copying files, and are designed to be idempotent so that running a playbook twice leaves the system in the same state."
+        }
+      ],
+      "scores": {
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "precision@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4542,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "answer_correctness": 0.0
+      },
+      "latency_ms": {
+        "retrieval": 1.24,
+        "generation": 2.13
+      }
+    },
+    {
+      "qid": "H16",
+      "type": "paraphrase",
+      "question": "How can my app act for a user without ever seeing their login secret?",
+      "reference_answer": "Use OAuth 2.0, which lets an application access resources on behalf of a user without receiving the user's password.",
+      "relevant_doc_ids": [
+        "D22"
+      ],
+      "answer": "OAuth 2.0 is an authorization framework that lets an application access resources on behalf of a user without receiving the user's password. External tools such as the External Secrets Operator can sync values from a cloud secret manager into Kubernetes Secrets.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.1912,
+          "chunk_id": "D22-C00",
+          "doc_id": "D22",
+          "title": "OAuth 2.0 and JWT",
+          "text": "OAuth 2.0 is an authorization framework that lets an application access resources on behalf of a user without receiving the user's password. The authorization code flow, combined with PKCE, is the recommended flow for web and mobile apps.",
+          "useful": true,
+          "gold_doc": true
+        },
+        {
+          "rank": 2,
+          "score": 0.1473,
+          "chunk_id": "D36-C02",
+          "doc_id": "D36",
+          "title": "Kubernetes ConfigMaps and Secrets",
+          "text": "By default Secrets are only base64-encoded, not encrypted, so clusters should enable encryption at rest for etcd and restrict access with RBAC. External tools such as the External Secrets Operator can sync values from a cloud secret manager into Kubernetes Secrets.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 3,
+          "score": 0.1358,
+          "chunk_id": "D36-C01",
+          "doc_id": "D36",
+          "title": "Kubernetes ConfigMaps and Secrets",
+          "text": "Secrets hold sensitive values such as passwords and API tokens. By default Secrets are only base64-encoded, not encrypted, so clusters should enable encryption at rest for etcd and restrict access with RBAC.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.1239,
+          "chunk_id": "D33-C02",
+          "doc_id": "D33",
+          "title": "Amazon ECS and Fargate",
+          "text": "With the Fargate launch type, AWS runs the containers without any EC2 instances for the user to manage, and billing is per vCPU and gigabyte of memory per second. With the EC2 launch type the user manages the instances in the cluster.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.1055,
+          "chunk_id": "D36-C00",
+          "doc_id": "D36",
+          "title": "Kubernetes ConfigMaps and Secrets",
+          "text": "ConfigMaps store non-confidential configuration as key-value pairs that pods consume as environment variables or mounted files. Secrets hold sensitive values such as passwords and API tokens.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "OAuth 2.0 is an authorization framework that lets an application access resources on behalf of a user without receiving the user's password",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "OAuth 2.0 is an authorization framework that lets an application access resources on behalf of a user without receiving the user's password."
+        },
+        {
+          "claim": "External tools such as the External Secrets Operator can sync values from a cloud secret manager into Kubernetes Secrets",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "External tools such as the External Secrets Operator can sync values from a cloud secret manager into Kubernetes Secrets."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Use OAuth 2.0, which lets an application access resources on behalf of a user without receiving the user's password",
+          "score": 0.964,
+          "supported": true,
+          "evidence": "OAuth 2.0 is an authorization framework that lets an application access resources on behalf of a user without receiving the user's password."
+        }
+      ],
+      "scores": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5561,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.6698
+      },
+      "latency_ms": {
+        "retrieval": 1.26,
+        "generation": 2.22
+      }
+    },
+    {
+      "qid": "H17",
+      "type": "paraphrase",
+      "question": "I want a straight-line project history instead of lots of joins. What should I do?",
+      "reference_answer": "Rebase instead of merge: rebasing replays commits on top of another branch to produce a linear history.",
+      "relevant_doc_ids": [
+        "D23"
+      ],
+      "answer": "Rebasing should not be used on branches that others have already pulled, because it rewrites commit history. Merging combines branches and may create a merge commit, while rebasing replays commits on top of another branch to produce a linear history.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.1466,
+          "chunk_id": "D23-C02",
+          "doc_id": "D23",
+          "title": "Git branching",
+          "text": "Merging combines branches and may create a merge commit, while rebasing replays commits on top of another branch to produce a linear history. Rebasing should not be used on branches that others have already pulled, because it rewrites commit history.",
+          "useful": true,
+          "gold_doc": true
+        },
+        {
+          "rank": 2,
+          "score": 0.1031,
+          "chunk_id": "D23-C00",
+          "doc_id": "D23",
+          "title": "Git branching",
+          "text": "Git is a distributed version control system in which every clone holds the full history of the repository. A branch is a lightweight movable pointer to a commit.",
+          "useful": false,
+          "gold_doc": true
+        },
+        {
+          "rank": 3,
+          "score": 0.0986,
+          "chunk_id": "D43-C02",
+          "doc_id": "D43",
+          "title": "RabbitMQ",
+          "text": "Consumers acknowledge messages after processing, and unacknowledged messages are redelivered. Unlike Kafka, RabbitMQ normally deletes a message from the queue once it has been acknowledged, so it is not designed for replaying history.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.0936,
+          "chunk_id": "D23-C01",
+          "doc_id": "D23",
+          "title": "Git branching",
+          "text": "A branch is a lightweight movable pointer to a commit. Merging combines branches and may create a merge commit, while rebasing replays commits on top of another branch to produce a linear history.",
+          "useful": true,
+          "gold_doc": true
+        },
+        {
+          "rank": 5,
+          "score": 0.0926,
+          "chunk_id": "D13-C02",
+          "doc_id": "D13",
+          "title": "Blue-green and canary deployments",
+          "text": "A canary deployment instead sends a small share of traffic, such as five percent, to the new version first. If error rates and latency stay healthy, the share is increased step by step until the new version serves everyone.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "Rebasing should not be used on branches that others have already pulled, because it rewrites commit history",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Rebasing should not be used on branches that others have already pulled, because it rewrites commit history."
+        },
+        {
+          "claim": "Merging combines branches and may create a merge commit",
+          "score": 0.882,
+          "supported": true,
+          "evidence": "Merging combines branches and may create a merge commit, while rebasing replays commits on top of another branch to produce a linear history."
+        },
+        {
+          "claim": "rebasing replays commits on top of another branch to produce a linear history",
+          "score": 0.931,
+          "supported": true,
+          "evidence": "Merging combines branches and may create a merge commit, while rebasing replays commits on top of another branch to produce a linear history."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Rebase instead of merge: rebasing replays commits on top of another branch to produce a linear history",
+          "score": 0.822,
+          "supported": true,
+          "evidence": "Merging combines branches and may create a merge commit, while rebasing replays commits on top of another branch to produce a linear history."
+        }
+      ],
+      "scores": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.3846,
+        "context_precision": 0.75,
+        "context_recall": 1.0,
+        "answer_correctness": 0.6772
+      },
+      "latency_ms": {
+        "retrieval": 0.92,
+        "generation": 1.27
+      }
+    },
+    {
+      "qid": "H18",
+      "type": "paraphrase",
+      "question": "How can a chatbot answer questions about our internal wiki without retraining it?",
+      "reference_answer": "Use retrieval-augmented generation: retrieve relevant passages from the knowledge base and add them to the prompt.",
+      "relevant_doc_ids": [
+        "D24"
+      ],
+      "answer": "The model then generates an answer grounded in that context, which reduces hallucination and allows answers about private or recent data without retraining.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.2424,
+          "chunk_id": "D24-C01",
+          "doc_id": "D24",
+          "title": "Retrieval-augmented generation",
+          "text": "The model then generates an answer grounded in that context, which reduces hallucination and allows answers about private or recent data without retraining. A RAG system has two main parts: a retriever that finds relevant chunks and a generator that writes the answer.",
+          "useful": false,
+          "gold_doc": true
+        },
+        {
+          "rank": 2,
+          "score": 0.2144,
+          "chunk_id": "D24-C00",
+          "doc_id": "D24",
+          "title": "Retrieval-augmented generation",
+          "text": "Retrieval-augmented generation, or RAG, improves a language model's answers by first retrieving relevant passages from a knowledge base and adding them to the prompt. The model then generates an answer grounded in that context, which reduces hallucination and allows answers about private or recent data without retraining.",
+          "useful": true,
+          "gold_doc": true
+        },
+        {
+          "rank": 3,
+          "score": 0.1517,
+          "chunk_id": "D29-C01",
+          "doc_id": "D29",
+          "title": "RAGAS evaluation framework",
+          "text": "Faithfulness measures the fraction of claims in the answer that can be inferred from the retrieved context. Answer relevancy measures how well the answer addresses the question.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.1287,
+          "chunk_id": "D29-C02",
+          "doc_id": "D29",
+          "title": "RAGAS evaluation framework",
+          "text": "Answer relevancy measures how well the answer addresses the question. Context precision checks whether the relevant chunks are ranked near the top of the retrieved list.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0911,
+          "chunk_id": "D21-C03",
+          "doc_id": "D21",
+          "title": "REST API design",
+          "text": "Status codes communicate outcomes: 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 404 Not Found and 500 Internal Server Error. Versioning, for example with a /v1/ prefix in the path, lets an API evolve without breaking existing clients.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "The model then generates an answer grounded in that context, which reduces hallucination and allows answers about private or recent data without retraining",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "The model then generates an answer grounded in that context, which reduces hallucination and allows answers about private or recent data without retraining."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Use retrieval-augmented generation: retrieve relevant passages from the knowledge base and add them to the prompt",
+          "score": 0.811,
+          "supported": true,
+          "evidence": "Retrieval-augmented generation, or RAG, improves a language model's answers by first retrieving relevant passages from a knowledge base and adding them to the prompt."
+        }
+      ],
+      "scores": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5821,
+        "context_precision": 0.5,
+        "context_recall": 1.0,
+        "answer_correctness": 0.2177
+      },
+      "latency_ms": {
+        "retrieval": 0.89,
+        "generation": 1.44
+      }
+    },
+    {
+      "qid": "H19",
+      "type": "paraphrase",
+      "question": "My search returns pieces that are too long and full of unrelated text. What setting should I tune?",
+      "reference_answer": "Tune the chunk size: chunks that are too large dilute the relevant information and waste tokens.",
+      "relevant_doc_ids": [
+        "D25"
+      ],
+      "answer": "Chunk size is one of the most important settings to tune when improving retrieval quality.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.1795,
+          "chunk_id": "D25-C03",
+          "doc_id": "D25",
+          "title": "Chunking strategies for RAG",
+          "text": "Chunks that are too small lose context, while chunks that are too large dilute the relevant information and waste tokens. Chunk size is one of the most important settings to tune when improving retrieval quality.",
+          "useful": true,
+          "gold_doc": true
+        },
+        {
+          "rank": 2,
+          "score": 0.0822,
+          "chunk_id": "D25-C00",
+          "doc_id": "D25",
+          "title": "Chunking strategies for RAG",
+          "text": "Chunking splits documents into pieces small enough to retrieve precisely and to fit in the model's context window. Fixed-size chunking cuts text every N tokens, often 256 to 512, with an overlap of 10 to 20 percent so that sentences on a boundary are not lost.",
+          "useful": false,
+          "gold_doc": true
+        },
+        {
+          "rank": 3,
+          "score": 0.0727,
+          "chunk_id": "D48-C02",
+          "doc_id": "D48",
+          "title": "Grafana Loki",
+          "text": "Logs are queried with LogQL from Grafana dashboards. The trade-off is lower storage and operating cost in exchange for slower searches over unindexed text.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.0531,
+          "chunk_id": "D53-C00",
+          "doc_id": "D53",
+          "title": "Embedding models",
+          "text": "An embedding model converts text into a fixed-length vector so that texts with similar meaning are close together. Popular open models include the sentence-transformers family, such as all-MiniLM-L6-v2 with 384 dimensions, and larger models like BGE and E5.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0524,
+          "chunk_id": "D35-C00",
+          "doc_id": "D35",
+          "title": "Helm charts",
+          "text": "Helm is a package manager for Kubernetes. A chart is a bundle of templated Kubernetes manifests together with a values.yaml file that holds default settings.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "Chunk size is one of the most important settings to tune when improving retrieval quality",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Chunk size is one of the most important settings to tune when improving retrieval quality."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Tune the chunk size: chunks that are too large dilute the relevant information and waste tokens",
+          "score": 0.892,
+          "supported": true,
+          "evidence": "Chunks that are too small lose context, while chunks that are too large dilute the relevant information and waste tokens. Chunk size is one of the most important settings to tune when improving retrieval quality."
+        }
+      ],
+      "scores": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4458,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.4933
+      },
+      "latency_ms": {
+        "retrieval": 0.91,
+        "generation": 1.38
+      }
+    },
+    {
+      "qid": "H20",
+      "type": "paraphrase",
+      "question": "Users search for 'car' but my docs say 'automobile' and nothing is found. Why?",
+      "reference_answer": "Keyword methods like BM25 cannot match synonyms that share no words with the query; dense retrieval with embeddings captures meaning and fixes this.",
+      "relevant_doc_ids": [
+        "D26",
+        "D27"
+      ],
+      "answer": "Users represent people, roles represent identities that can be assumed by services or applications, and groups collect users that need the same permissions.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.093,
+          "chunk_id": "D09-C01",
+          "doc_id": "D09",
+          "title": "AWS IAM",
+          "text": "Users represent people, roles represent identities that can be assumed by services or applications, and groups collect users that need the same permissions. Permissions are granted through JSON policy documents that allow or deny actions on resources.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 2,
+          "score": 0.0925,
+          "chunk_id": "D09-C00",
+          "doc_id": "D09",
+          "title": "AWS IAM",
+          "text": "AWS Identity and Access Management, IAM, controls who can do what in an AWS account. Users represent people, roles represent identities that can be assumed by services or applications, and groups collect users that need the same permissions.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 3,
+          "score": 0.0911,
+          "chunk_id": "D33-C02",
+          "doc_id": "D33",
+          "title": "Amazon ECS and Fargate",
+          "text": "With the Fargate launch type, AWS runs the containers without any EC2 instances for the user to manage, and billing is per vCPU and gigabyte of memory per second. With the EC2 launch type the user manages the instances in the cluster.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.0832,
+          "chunk_id": "D15-C02",
+          "doc_id": "D15",
+          "title": "Logging with the ELK stack",
+          "text": "Elasticsearch stores the documents in an inverted index so that full-text search over billions of log lines stays fast. Kibana is the web interface for searching logs and building visualizations.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.083,
+          "chunk_id": "D22-C00",
+          "doc_id": "D22",
+          "title": "OAuth 2.0 and JWT",
+          "text": "OAuth 2.0 is an authorization framework that lets an application access resources on behalf of a user without receiving the user's password. The authorization code flow, combined with PKCE, is the recommended flow for web and mobile apps.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "Users represent people, roles represent identities that can be assumed by services or applications, and groups collect users that need the same permissions",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Users represent people, roles represent identities that can be assumed by services or applications, and groups collect users that need the same permissions."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Keyword methods like BM25 cannot match synonyms that share no words with the query",
+          "score": 0.0,
+          "supported": false,
+          "evidence": ""
+        },
+        {
+          "claim": "dense retrieval with embeddings captures meaning and fixes this",
+          "score": 0.0,
+          "supported": false,
+          "evidence": ""
+        }
+      ],
+      "scores": {
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "precision@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.2424,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "answer_correctness": 0.0096
+      },
+      "latency_ms": {
+        "retrieval": 0.9,
+        "generation": 1.35
+      }
+    },
+    {
+      "qid": "H21",
+      "type": "paraphrase",
+      "question": "The right passage is in my top 50 but never in the top 3. What can I add?",
+      "reference_answer": "Add a reranker, a second-stage model that reorders the candidate passages and improves precision at the top ranks.",
+      "relevant_doc_ids": [
+        "D28"
+      ],
+      "answer": "The first stage retrieves a broad candidate set, for example the top 50 passages, and the reranker scores each query and passage pair more carefully.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.2597,
+          "chunk_id": "D28-C01",
+          "doc_id": "D28",
+          "title": "Rerankers",
+          "text": "The first stage retrieves a broad candidate set, for example the top 50 passages, and the reranker scores each query and passage pair more carefully. Cross-encoder rerankers read the query and passage together and are more accurate than bi-encoders but too slow to run over the whole corpus.",
+          "useful": false,
+          "gold_doc": true
+        },
+        {
+          "rank": 2,
+          "score": 0.2278,
+          "chunk_id": "D28-C00",
+          "doc_id": "D28",
+          "title": "Rerankers",
+          "text": "A reranker is a second-stage model that reorders the candidate passages returned by a fast first-stage retriever. The first stage retrieves a broad candidate set, for example the top 50 passages, and the reranker scores each query and passage pair more carefully.",
+          "useful": true,
+          "gold_doc": true
+        },
+        {
+          "rank": 3,
+          "score": 0.1541,
+          "chunk_id": "D28-C02",
+          "doc_id": "D28",
+          "title": "Rerankers",
+          "text": "Cross-encoder rerankers read the query and passage together and are more accurate than bi-encoders but too slow to run over the whole corpus. Reranking usually improves precision at the top ranks, which matters because the generator only sees the top few chunks.",
+          "useful": false,
+          "gold_doc": true
+        },
+        {
+          "rank": 4,
+          "score": 0.1208,
+          "chunk_id": "D30-C01",
+          "doc_id": "D30",
+          "title": "Retrieval metrics",
+          "text": "Hit rate at k is the share of queries for which at least one relevant document appears in the top k. Recall at k is the fraction of all relevant documents found in the top k, and precision at k is the fraction of the top k that is relevant.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0998,
+          "chunk_id": "D30-C02",
+          "doc_id": "D30",
+          "title": "Retrieval metrics",
+          "text": "Recall at k is the fraction of all relevant documents found in the top k, and precision at k is the fraction of the top k that is relevant. Mean reciprocal rank, MRR, averages one divided by the rank of the first relevant result.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "The first stage retrieves a broad candidate set, for example the top 50 passages, and the reranker scores each query and passage pair more carefully",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "The first stage retrieves a broad candidate set, for example the top 50 passages, and the reranker scores each query and passage pair more carefully."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Add a reranker, a second-stage model that reorders the candidate passages and improves precision at the top ranks",
+          "score": 0.574,
+          "supported": true,
+          "evidence": "A reranker is a second-stage model that reorders the candidate passages returned by a fast first-stage retriever. The first stage retrieves a broad candidate set, for example the top 50 passages, and the reranker scores each query and passage pair more carefully."
+        }
+      ],
+      "scores": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6267,
+        "context_precision": 0.5,
+        "context_recall": 1.0,
+        "answer_correctness": 0.4673
+      },
+      "latency_ms": {
+        "retrieval": 0.81,
+        "generation": 1.38
+      }
+    },
+    {
+      "qid": "H22",
+      "type": "paraphrase",
+      "question": "The bot confidently states things that are not in any of our documents. What is this called?",
+      "reference_answer": "Hallucination: a fluent but false or unsupported statement generated by a language model.",
+      "relevant_doc_ids": [
+        "D31"
+      ],
+      "answer": "S3 is designed for 99.999999999 percent durability, often called eleven nines, by storing data redundantly across multiple Availability Zones. Amazon Elastic Compute Cloud, or EC2, provides resizable virtual servers called instances.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.1264,
+          "chunk_id": "D06-C01",
+          "doc_id": "D06",
+          "title": "Amazon S3 storage",
+          "text": "Each object can be up to five terabytes in size. S3 is designed for 99.999999999 percent durability, often called eleven nines, by storing data redundantly across multiple Availability Zones.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 2,
+          "score": 0.1109,
+          "chunk_id": "D07-C00",
+          "doc_id": "D07",
+          "title": "Amazon EC2",
+          "text": "Amazon Elastic Compute Cloud, or EC2, provides resizable virtual servers called instances. Instance types are grouped into families: general purpose such as t3 and m6i, compute optimized such as c6i, and memory optimized such as r6i.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 3,
+          "score": 0.0974,
+          "chunk_id": "D06-C02",
+          "doc_id": "D06",
+          "title": "Amazon S3 storage",
+          "text": "S3 is designed for 99.999999999 percent durability, often called eleven nines, by storing data redundantly across multiple Availability Zones. Storage classes include S3 Standard for frequently accessed data, S3 Standard-Infrequent Access for data read less often, and S3 Glacier for low-cost archival.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.0896,
+          "chunk_id": "D26-C00",
+          "doc_id": "D26",
+          "title": "BM25 and sparse retrieval",
+          "text": "BM25 is a ranking function used by search engines to score how well a document matches a query. It is based on term frequency and inverse document frequency, with two refinements: term frequency saturation controlled by the parameter k1, and document length normalization controlled by the parameter b.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0823,
+          "chunk_id": "D30-C01",
+          "doc_id": "D30",
+          "title": "Retrieval metrics",
+          "text": "Hit rate at k is the share of queries for which at least one relevant document appears in the top k. Recall at k is the fraction of all relevant documents found in the top k, and precision at k is the fraction of the top k that is relevant.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "S3 is designed for 99.999999999 percent durability, often called eleven nines, by storing data redundantly across multiple Availability Zones",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "S3 is designed for 99.999999999 percent durability, often called eleven nines, by storing data redundantly across multiple Availability Zones."
+        },
+        {
+          "claim": "Amazon Elastic Compute Cloud, or EC2, provides resizable virtual servers called instances",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Amazon Elastic Compute Cloud, or EC2, provides resizable virtual servers called instances."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Hallucination: a fluent but false or unsupported statement generated by a language model",
+          "score": 0.0,
+          "supported": false,
+          "evidence": ""
+        }
+      ],
+      "scores": {
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "precision@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.3377,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "answer_correctness": 0.0
+      },
+      "latency_ms": {
+        "retrieval": 0.95,
+        "generation": 1.63
+      }
+    },
+    {
+      "qid": "H23",
+      "type": "paraphrase",
+      "question": "How do I restrict a similarity search to one department's files?",
+      "reference_answer": "Use metadata filtering in the vector database to restrict results before or during the similarity search.",
+      "relevant_doc_ids": [
+        "D32"
+      ],
+      "answer": "Metadata filtering lets a query restrict results, for example to documents from one department or a date range, before or during the similarity search.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.2513,
+          "chunk_id": "D32-C02",
+          "doc_id": "D32",
+          "title": "Vector databases",
+          "text": "Most vector databases use approximate nearest neighbor algorithms such as HNSW or IVF to trade a small loss in accuracy for large gains in speed. Metadata filtering lets a query restrict results, for example to documents from one department or a date range, before or during the similarity search.",
+          "useful": true,
+          "gold_doc": true
+        },
+        {
+          "rank": 2,
+          "score": 0.0787,
+          "chunk_id": "D27-C00",
+          "doc_id": "D27",
+          "title": "Dense retrieval and embeddings",
+          "text": "Dense retrieval represents queries and documents as embedding vectors produced by a neural encoder, and ranks documents by vector similarity, usually cosine similarity. Because embeddings capture meaning, dense retrieval can match a query to a passage that uses different words with the same meaning.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 3,
+          "score": 0.0582,
+          "chunk_id": "D15-C02",
+          "doc_id": "D15",
+          "title": "Logging with the ELK stack",
+          "text": "Elasticsearch stores the documents in an inverted index so that full-text search over billions of log lines stays fast. Kibana is the web interface for searching logs and building visualizations.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.0581,
+          "chunk_id": "D36-C01",
+          "doc_id": "D36",
+          "title": "Kubernetes ConfigMaps and Secrets",
+          "text": "Secrets hold sensitive values such as passwords and API tokens. By default Secrets are only base64-encoded, not encrypted, so clusters should enable encryption at rest for etcd and restrict access with RBAC.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0556,
+          "chunk_id": "D32-C00",
+          "doc_id": "D32",
+          "title": "Vector databases",
+          "text": "A vector database stores embedding vectors together with metadata and answers similarity queries. Examples include Pinecone, Weaviate, Milvus, Qdrant and Chroma, while FAISS is a library rather than a full database.",
+          "useful": false,
+          "gold_doc": true
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "Metadata filtering lets a query restrict results, for example to documents from one department or a date range, before or during the similarity search",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Metadata filtering lets a query restrict results, for example to documents from one department or a date range, before or during the similarity search."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Use metadata filtering in the vector database to restrict results before or during the similarity search",
+          "score": 0.706,
+          "supported": true,
+          "evidence": "Most vector databases use approximate nearest neighbor algorithms such as HNSW or IVF to trade a small loss in accuracy for large gains in speed. Metadata filtering lets a query restrict results, for example to documents from one department or a date range, before or during the similarity search."
+        }
+      ],
+      "scores": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7521,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.6723
+      },
+      "latency_ms": {
+        "retrieval": 1.07,
+        "generation": 1.54
+      }
+    },
+    {
+      "qid": "H24",
+      "type": "paraphrase",
+      "question": "Traffic should go to a pod only after it has warmed up. Which check controls that?",
+      "reference_answer": "A readiness probe tells Kubernetes whether the container can accept traffic; failing pods are removed from Service endpoints.",
+      "relevant_doc_ids": [
+        "D37"
+      ],
+      "answer": "A readiness probe tells Kubernetes whether the container can accept traffic; a failing pod is removed from Service endpoints but is not restarted.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.0975,
+          "chunk_id": "D37-C01",
+          "doc_id": "D37",
+          "title": "Kubernetes probes",
+          "text": "A liveness probe detects a container that is stuck; when it fails, the kubelet restarts the container. A readiness probe tells Kubernetes whether the container can accept traffic; a failing pod is removed from Service endpoints but is not restarted.",
+          "useful": true,
+          "gold_doc": true
+        },
+        {
+          "rank": 2,
+          "score": 0.0963,
+          "chunk_id": "D37-C02",
+          "doc_id": "D37",
+          "title": "Kubernetes probes",
+          "text": "A readiness probe tells Kubernetes whether the container can accept traffic; a failing pod is removed from Service endpoints but is not restarted. A startup probe protects slow-starting applications by disabling the other probes until startup succeeds.",
+          "useful": true,
+          "gold_doc": true
+        },
+        {
+          "rank": 3,
+          "score": 0.0898,
+          "chunk_id": "D05-C00",
+          "doc_id": "D05",
+          "title": "Kubernetes autoscaling",
+          "text": "The Horizontal Pod Autoscaler, or HPA, changes the number of pod replicas in a Deployment based on observed metrics. By default it targets average CPU utilization, for example keeping pods at 70 percent CPU, and it can also use memory or custom metrics.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.0814,
+          "chunk_id": "D08-C03",
+          "doc_id": "D08",
+          "title": "AWS Lambda",
+          "text": "The maximum execution time for a single invocation is fifteen minutes. A cold start happens when Lambda must create a new execution environment, which adds latency to the first request; provisioned concurrency keeps environments warm to avoid this.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0718,
+          "chunk_id": "D13-C01",
+          "doc_id": "D13",
+          "title": "Blue-green and canary deployments",
+          "text": "Blue serves live traffic while green receives the new version; after testing, the router switches all traffic to green, and rollback is simply switching back to blue. A canary deployment instead sends a small share of traffic, such as five percent, to the new version first.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "A readiness probe tells Kubernetes whether the container can accept traffic",
+          "score": 0.914,
+          "supported": true,
+          "evidence": "A readiness probe tells Kubernetes whether the container can accept traffic; a failing pod is removed from Service endpoints but is not restarted."
+        },
+        {
+          "claim": "a failing pod is removed from Service endpoints but is not restarted",
+          "score": 0.868,
+          "supported": true,
+          "evidence": "A readiness probe tells Kubernetes whether the container can accept traffic; a failing pod is removed from Service endpoints but is not restarted."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "A readiness probe tells Kubernetes whether the container can accept traffic",
+          "score": 0.914,
+          "supported": true,
+          "evidence": "A readiness probe tells Kubernetes whether the container can accept traffic; a failing pod is removed from Service endpoints but is not restarted."
+        },
+        {
+          "claim": "failing pods are removed from Service endpoints",
+          "score": 0.659,
+          "supported": true,
+          "evidence": "A readiness probe tells Kubernetes whether the container can accept traffic; a failing pod is removed from Service endpoints but is not restarted."
+        }
+      ],
+      "scores": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4853,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.9157
+      },
+      "latency_ms": {
+        "retrieval": 0.94,
+        "generation": 1.55
+      }
+    },
+    {
+      "qid": "H25",
+      "type": "paraphrase",
+      "question": "How do I install software on fifty servers without putting an agent on them?",
+      "reference_answer": "Use Ansible, an agentless tool that connects over SSH and applies YAML playbooks.",
+      "relevant_doc_ids": [
+        "D47"
+      ],
+      "answer": "AWS Lambda is a serverless compute service that runs code in response to events without provisioning servers. Ansible is often used together with Terraform: Terraform creates the infrastructure and Ansible configures the software on it.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.1162,
+          "chunk_id": "D47-C02",
+          "doc_id": "D47",
+          "title": "Ansible configuration management",
+          "text": "Inventories list the hosts to manage. Ansible is often used together with Terraform: Terraform creates the infrastructure and Ansible configures the software on it.",
+          "useful": false,
+          "gold_doc": true
+        },
+        {
+          "rank": 2,
+          "score": 0.0867,
+          "chunk_id": "D08-C00",
+          "doc_id": "D08",
+          "title": "AWS Lambda",
+          "text": "AWS Lambda is a serverless compute service that runs code in response to events without provisioning servers. A function can be triggered by an API Gateway request, an S3 upload, a message in an SQS queue, or a schedule.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 3,
+          "score": 0.0766,
+          "chunk_id": "D47-C01",
+          "doc_id": "D47",
+          "title": "Ansible configuration management",
+          "text": "Modules perform actions such as installing packages or copying files, and are designed to be idempotent so that running a playbook twice leaves the system in the same state. Inventories list the hosts to manage.",
+          "useful": false,
+          "gold_doc": true
+        },
+        {
+          "rank": 4,
+          "score": 0.0727,
+          "chunk_id": "D21-C03",
+          "doc_id": "D21",
+          "title": "REST API design",
+          "text": "Status codes communicate outcomes: 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 404 Not Found and 500 Internal Server Error. Versioning, for example with a /v1/ prefix in the path, lets an API evolve without breaking existing clients.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0712,
+          "chunk_id": "D35-C02",
+          "doc_id": "D35",
+          "title": "Helm charts",
+          "text": "Installing a chart creates a release, and helm upgrade applies a new version of the chart or new values. If an upgrade goes wrong, helm rollback returns the release to a previous revision.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "AWS Lambda is a serverless compute service that runs code in response to events without provisioning servers",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "AWS Lambda is a serverless compute service that runs code in response to events without provisioning servers."
+        },
+        {
+          "claim": "Ansible is often used together with Terraform: Terraform creates the infrastructure and Ansible configures the software on it",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Ansible is often used together with Terraform: Terraform creates the infrastructure and Ansible configures the software on it."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Use Ansible, an agentless tool that connects over SSH and applies YAML playbooks",
+          "score": 0.123,
+          "supported": false,
+          "evidence": "Ansible is often used together with Terraform: Terraform creates the infrastructure and Ansible configures the software on it."
+        }
+      ],
+      "scores": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5513,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "answer_correctness": 0.227
+      },
+      "latency_ms": {
+        "retrieval": 1.32,
+        "generation": 1.88
+      }
+    },
+    {
+      "qid": "H26",
+      "type": "paraphrase",
+      "question": "After an outage, how should we write up what happened without pointing fingers?",
+      "reference_answer": "Write a blameless postmortem describing the timeline, root causes and follow-up actions, focusing on fixing systems rather than blaming people.",
+      "relevant_doc_ids": [
+        "D50"
+      ],
+      "answer": "A branch is a lightweight movable pointer to a commit.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.095,
+          "chunk_id": "D23-C00",
+          "doc_id": "D23",
+          "title": "Git branching",
+          "text": "Git is a distributed version control system in which every clone holds the full history of the repository. A branch is a lightweight movable pointer to a commit.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 2,
+          "score": 0.0863,
+          "chunk_id": "D23-C01",
+          "doc_id": "D23",
+          "title": "Git branching",
+          "text": "A branch is a lightweight movable pointer to a commit. Merging combines branches and may create a merge commit, while rebasing replays commits on top of another branch to produce a linear history.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 3,
+          "score": 0.0812,
+          "chunk_id": "D31-C00",
+          "doc_id": "D31",
+          "title": "LLM hallucination",
+          "text": "A hallucination is a fluent but false or unsupported statement generated by a language model. Hallucinations happen because models predict plausible text rather than looking up verified facts.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.0772,
+          "chunk_id": "D18-C03",
+          "doc_id": "D18",
+          "title": "Database replication",
+          "text": "Read replicas offload read-heavy traffic such as reporting queries. Replication lag is the delay between a write on the primary and its appearance on a replica.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0754,
+          "chunk_id": "D40-C01",
+          "doc_id": "D40",
+          "title": "Amazon DynamoDB",
+          "text": "Every table needs a partition key, and may also have a sort key. Capacity can be provisioned in read and write capacity units or billed on demand per request.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "A branch is a lightweight movable pointer to a commit",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "A branch is a lightweight movable pointer to a commit."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Write a blameless postmortem describing the timeline, root causes and follow-up actions, focusing on fixing systems rather than blaming people",
+          "score": 0.06,
+          "supported": false,
+          "evidence": "Replication lag is the delay between a write on the primary and its appearance on a replica."
+        }
+      ],
+      "scores": {
+        "hit@5": 0.0,
+        "recall@5": 0.0,
+        "precision@5": 0.0,
+        "mrr": 0.0,
+        "ndcg@5": 0.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.2353,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "answer_correctness": 0.0019
+      },
+      "latency_ms": {
+        "retrieval": 0.92,
+        "generation": 1.27
+      }
+    },
+    {
+      "qid": "H27",
+      "type": "paraphrase",
+      "question": "My mobile client downloads huge payloads but only shows three fields. What API style helps?",
+      "reference_answer": "GraphQL lets the client request exactly the fields it needs, avoiding over-fetching.",
+      "relevant_doc_ids": [
+        "D44"
+      ],
+      "answer": "Access tokens are often JSON Web Tokens, or JWTs, which have three base64url-encoded parts: header, payload and signature. GraphQL is a query language for APIs in which the client specifies exactly which fields it needs, avoiding over-fetching and under-fetching.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.1385,
+          "chunk_id": "D44-C00",
+          "doc_id": "D44",
+          "title": "GraphQL",
+          "text": "GraphQL is a query language for APIs in which the client specifies exactly which fields it needs, avoiding over-fetching and under-fetching. A GraphQL API usually exposes a single endpoint and a strongly typed schema.",
+          "useful": true,
+          "gold_doc": true
+        },
+        {
+          "rank": 2,
+          "score": 0.138,
+          "chunk_id": "D22-C01",
+          "doc_id": "D22",
+          "title": "OAuth 2.0 and JWT",
+          "text": "The authorization code flow, combined with PKCE, is the recommended flow for web and mobile apps. Access tokens are often JSON Web Tokens, or JWTs, which have three base64url-encoded parts: header, payload and signature.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 3,
+          "score": 0.094,
+          "chunk_id": "D22-C02",
+          "doc_id": "D22",
+          "title": "OAuth 2.0 and JWT",
+          "text": "Access tokens are often JSON Web Tokens, or JWTs, which have three base64url-encoded parts: header, payload and signature. The signature lets a server verify that the token was issued by a trusted party and was not modified.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.0758,
+          "chunk_id": "D21-C03",
+          "doc_id": "D21",
+          "title": "REST API design",
+          "text": "Status codes communicate outcomes: 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 404 Not Found and 500 Internal Server Error. Versioning, for example with a /v1/ prefix in the path, lets an API evolve without breaking existing clients.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0702,
+          "chunk_id": "D21-C00",
+          "doc_id": "D21",
+          "title": "REST API design",
+          "text": "REST is an architectural style for APIs built on HTTP. Resources are identified by URLs and manipulated with standard methods: GET reads, POST creates, PUT replaces, PATCH partially updates and DELETE removes.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "Access tokens are often JSON Web Tokens, or JWTs, which have three base64url-encoded parts: header, payload and signature",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Access tokens are often JSON Web Tokens, or JWTs, which have three base64url-encoded parts: header, payload and signature."
+        },
+        {
+          "claim": "GraphQL is a query language for APIs in which the client specifies exactly which fields it needs, avoiding over-fetching and under-fetching",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "GraphQL is a query language for APIs in which the client specifies exactly which fields it needs, avoiding over-fetching and under-fetching."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "GraphQL lets the client request exactly the fields it needs, avoiding over-fetching",
+          "score": 0.738,
+          "supported": true,
+          "evidence": "GraphQL is a query language for APIs in which the client specifies exactly which fields it needs, avoiding over-fetching and under-fetching."
+        }
+      ],
+      "scores": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5172,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.4876
+      },
+      "latency_ms": {
+        "retrieval": 0.94,
+        "generation": 1.41
+      }
+    },
+    {
+      "qid": "H28",
+      "type": "paraphrase",
+      "question": "How can staff log in once with their company identity and reach all our internal tools?",
+      "reference_answer": "Use single sign-on with SAML 2.0 (or OpenID Connect) through a corporate identity provider such as Okta or Azure AD.",
+      "relevant_doc_ids": [
+        "D45"
+      ],
+      "answer": "It is widely used for enterprise single sign-on, letting employees log in once with a corporate identity provider such as Okta or Azure AD.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.1412,
+          "chunk_id": "D45-C01",
+          "doc_id": "D45",
+          "title": "SAML single sign-on",
+          "text": "It is widely used for enterprise single sign-on, letting employees log in once with a corporate identity provider such as Okta or Azure AD. The identity provider sends a digitally signed assertion to the service provider.",
+          "useful": true,
+          "gold_doc": true
+        },
+        {
+          "rank": 2,
+          "score": 0.1316,
+          "chunk_id": "D45-C00",
+          "doc_id": "D45",
+          "title": "SAML single sign-on",
+          "text": "SAML 2.0 is an XML-based standard for exchanging authentication data between an identity provider and a service provider. It is widely used for enterprise single sign-on, letting employees log in once with a corporate identity provider such as Okta or Azure AD.",
+          "useful": true,
+          "gold_doc": true
+        },
+        {
+          "rank": 3,
+          "score": 0.106,
+          "chunk_id": "D48-C00",
+          "doc_id": "D48",
+          "title": "Grafana Loki",
+          "text": "Loki is a log aggregation system from Grafana Labs designed to be cost-efficient. Instead of building a full-text index of every log line like Elasticsearch, Loki indexes only a small set of labels for each log stream and stores the compressed log content in object storage.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.1003,
+          "chunk_id": "D48-C01",
+          "doc_id": "D48",
+          "title": "Grafana Loki",
+          "text": "Instead of building a full-text index of every log line like Elasticsearch, Loki indexes only a small set of labels for each log stream and stores the compressed log content in object storage. Logs are queried with LogQL from Grafana dashboards.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0939,
+          "chunk_id": "D09-C00",
+          "doc_id": "D09",
+          "title": "AWS IAM",
+          "text": "AWS Identity and Access Management, IAM, controls who can do what in an AWS account. Users represent people, roles represent identities that can be assumed by services or applications, and groups collect users that need the same permissions.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "It is widely used for enterprise single sign-on, letting employees log in once with a corporate identity provider such as Okta or Azure AD",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "It is widely used for enterprise single sign-on, letting employees log in once with a corporate identity provider such as Okta or Azure AD."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Use single sign-on with SAML 2.0 (or OpenID Connect) through a corporate identity provider such as Okta or Azure AD",
+          "score": 0.755,
+          "supported": true,
+          "evidence": "SAML 2.0 is an XML-based standard for exchanging authentication data between an identity provider and a service provider. It is widely used for enterprise single sign-on, letting employees log in once with a corporate identity provider such as Okta or Azure AD."
+        }
+      ],
+      "scores": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4454,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.729
+      },
+      "latency_ms": {
+        "retrieval": 1.22,
+        "generation": 1.9
+      }
+    },
+    {
+      "qid": "H29",
+      "type": "paraphrase",
+      "question": "Can I host a container that costs nothing when nobody is using it on Google's cloud?",
+      "reference_answer": "Google Cloud Run scales stateless containers down to zero when there is no traffic and bills only while requests are handled.",
+      "relevant_doc_ids": [
+        "D39"
+      ],
+      "answer": "Google Cloud Run is a serverless platform that runs stateless containers and scales them automatically, including down to zero when there is no traffic.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.2104,
+          "chunk_id": "D39-C00",
+          "doc_id": "D39",
+          "title": "Google Cloud Run",
+          "text": "Google Cloud Run is a serverless platform that runs stateless containers and scales them automatically, including down to zero when there is no traffic. Unlike function-based services, any language or binary can be used as long as it is packaged in a container image that listens on a port.",
+          "useful": true,
+          "gold_doc": true
+        },
+        {
+          "rank": 2,
+          "score": 0.158,
+          "chunk_id": "D39-C01",
+          "doc_id": "D39",
+          "title": "Google Cloud Run",
+          "text": "Unlike function-based services, any language or binary can be used as long as it is packaged in a container image that listens on a port. Billing is based on CPU and memory used while requests are being handled.",
+          "useful": true,
+          "gold_doc": true
+        },
+        {
+          "rank": 3,
+          "score": 0.1367,
+          "chunk_id": "D39-C02",
+          "doc_id": "D39",
+          "title": "Google Cloud Run",
+          "text": "Billing is based on CPU and memory used while requests are being handled. A minimum number of instances can be configured to reduce cold-start latency.",
+          "useful": true,
+          "gold_doc": true
+        },
+        {
+          "rank": 4,
+          "score": 0.1129,
+          "chunk_id": "D01-C00",
+          "doc_id": "D01",
+          "title": "Docker containers",
+          "text": "Docker is a platform that packages an application and its dependencies into a container image. A container is a lightweight, isolated process that shares the host operating system kernel, which makes it start in seconds and use far less memory than a virtual machine.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.1061,
+          "chunk_id": "D33-C00",
+          "doc_id": "D33",
+          "title": "Amazon ECS and Fargate",
+          "text": "Amazon Elastic Container Service, ECS, is AWS's own container orchestrator and an alternative to Kubernetes. Containers are described in task definitions, and a service keeps a desired number of tasks running behind a load balancer.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "Google Cloud Run is a serverless platform that runs stateless containers and scales them automatically, including down to zero when there is no traffic",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Google Cloud Run is a serverless platform that runs stateless containers and scales them automatically, including down to zero when there is no traffic."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Google Cloud Run scales stateless containers down to zero when there is no traffic and bills only",
+          "score": 0.827,
+          "supported": true,
+          "evidence": "Google Cloud Run is a serverless platform that runs stateless containers and scales them automatically, including down to zero when there is no traffic."
+        },
+        {
+          "claim": "requests are handled",
+          "score": 0.827,
+          "supported": true,
+          "evidence": "Billing is based on CPU and memory used while requests are being handled."
+        }
+      ],
+      "scores": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4779,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.766
+      },
+      "latency_ms": {
+        "retrieval": 1.01,
+        "generation": 1.66
+      }
+    },
+    {
+      "qid": "H30",
+      "type": "paraphrase",
+      "question": "Give the model a few solved samples in the instructions \u2014 what is that technique called?",
+      "reference_answer": "Few-shot prompting, which includes a handful of worked examples in the prompt.",
+      "relevant_doc_ids": [
+        "D52"
+      ],
+      "answer": "Prompt engineering is the practice of writing instructions that steer a language model toward useful output. Common mitigations include grounding answers in retrieved documents, instructing the model to say it does not know when the context lacks the answer, lowering the sampling temperature, and checking outputs against sources.",
+      "contexts": [
+        {
+          "rank": 1,
+          "score": 0.1207,
+          "chunk_id": "D52-C00",
+          "doc_id": "D52",
+          "title": "Prompt engineering basics",
+          "text": "Prompt engineering is the practice of writing instructions that steer a language model toward useful output. Effective prompts state the task clearly, provide relevant context, give examples of the desired output, and specify the format.",
+          "useful": false,
+          "gold_doc": true
+        },
+        {
+          "rank": 2,
+          "score": 0.0971,
+          "chunk_id": "D01-C02",
+          "doc_id": "D01",
+          "title": "Docker containers",
+          "text": "Images are built from a Dockerfile, a text file that lists instructions such as FROM, COPY, RUN and CMD. Each instruction creates a read-only layer, and layers are cached so that rebuilding an image only repeats the steps that changed.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 3,
+          "score": 0.0969,
+          "chunk_id": "D31-C01",
+          "doc_id": "D31",
+          "title": "LLM hallucination",
+          "text": "Hallucinations happen because models predict plausible text rather than looking up verified facts. Common mitigations include grounding answers in retrieved documents, instructing the model to say it does not know when the context lacks the answer, lowering the sampling temperature, and checking outputs against sources.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 4,
+          "score": 0.0786,
+          "chunk_id": "D31-C02",
+          "doc_id": "D31",
+          "title": "LLM hallucination",
+          "text": "Common mitigations include grounding answers in retrieved documents, instructing the model to say it does not know when the context lacks the answer, lowering the sampling temperature, and checking outputs against sources. In a RAG system, a low faithfulness score is a direct signal that the generator is adding claims not supported by the context.",
+          "useful": false,
+          "gold_doc": false
+        },
+        {
+          "rank": 5,
+          "score": 0.0781,
+          "chunk_id": "D02-C03",
+          "doc_id": "D02",
+          "title": "Docker multi-stage builds",
+          "text": "The result is a much smaller final image with fewer packages, which reduces download time and the attack surface. Teams commonly cut image size from over one gigabyte to under one hundred megabytes with this technique.",
+          "useful": false,
+          "gold_doc": false
+        }
+      ],
+      "answer_claims": [
+        {
+          "claim": "Prompt engineering is the practice of writing instructions that steer a language model toward useful output",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Prompt engineering is the practice of writing instructions that steer a language model toward useful output."
+        },
+        {
+          "claim": "Common mitigations include grounding answers in retrieved documents, instructing the model to say it does not know when the context lacks the answer, lowering the sampling temperature, and checking outputs against sources",
+          "score": 1.0,
+          "supported": true,
+          "evidence": "Common mitigations include grounding answers in retrieved documents, instructing the model to say it does not know when the context lacks the answer, lowering the sampling temperature, and checking outputs against sources."
+        }
+      ],
+      "reference_claims": [
+        {
+          "claim": "Few-shot prompting, which includes a handful of worked examples in the prompt",
+          "score": 0.263,
+          "supported": false,
+          "evidence": "Prompt engineering is the practice of writing instructions that steer a language model toward useful output. Effective prompts state the task clearly, provide relevant context, give examples of the desired output, and specify the format."
+        }
+      ],
+      "scores": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.533,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "answer_correctness": 0.1565
+      },
+      "latency_ms": {
+        "retrieval": 1.15,
+        "generation": 1.88
+      }
+    }
+  ],
+  "eval_set": "hard"
+}

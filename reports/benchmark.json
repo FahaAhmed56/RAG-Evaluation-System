@@ -1,0 +1,2029 @@
+{
+  "retriever_runs": {
+    "standard": {
+      "bm25": {
+        "aggregate": {
+          "hit@5": 1.0,
+          "recall@5": 0.9839,
+          "precision@5": 0.2097,
+          "mrr": 1.0,
+          "ndcg@5": 0.9862,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7361,
+          "context_precision": 0.8897,
+          "context_recall": 0.9758,
+          "answer_correctness": 0.6793,
+          "ragas_score": 0.9004,
+          "n": 62
+        },
+        "by_type": {
+          "comparison": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.25,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.7264,
+            "context_precision": 0.9514,
+            "context_recall": 1.0,
+            "answer_correctness": 0.8219,
+            "ragas_score": 0.9194,
+            "n": 4
+          },
+          "factoid": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.7876,
+            "context_precision": 0.9446,
+            "context_recall": 0.973,
+            "answer_correctness": 0.6996,
+            "ragas_score": 0.9263,
+            "n": 37
+          },
+          "multi-hop": {
+            "hit@5": 1.0,
+            "recall@5": 0.75,
+            "precision@5": 0.3,
+            "mrr": 1.0,
+            "ndcg@5": 0.7865,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.6498,
+            "context_precision": 0.925,
+            "context_recall": 0.875,
+            "answer_correctness": 0.5798,
+            "ragas_score": 0.8624,
+            "n": 4
+          },
+          "multi-part": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.7824,
+            "context_precision": 0.6389,
+            "context_recall": 1.0,
+            "answer_correctness": 0.4482,
+            "ragas_score": 0.8553,
+            "n": 1
+          },
+          "paraphrase": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.6122,
+            "context_precision": 0.64,
+            "context_recall": 1.0,
+            "answer_correctness": 0.5622,
+            "ragas_score": 0.8131,
+            "n": 10
+          },
+          "reasoning": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.6815,
+            "context_precision": 0.9444,
+            "context_recall": 1.0,
+            "answer_correctness": 0.7587,
+            "ragas_score": 0.9065,
+            "n": 6
+          }
+        },
+        "latency_ms": {
+          "retrieval_p50": 0.22,
+          "generation_p50": 1.38
+        },
+        "label": "bm25 | k=5 | sentence:2/1"
+      },
+      "tfidf": {
+        "aggregate": {
+          "hit@5": 1.0,
+          "recall@5": 0.9839,
+          "precision@5": 0.2097,
+          "mrr": 0.9919,
+          "ndcg@5": 0.9803,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.74,
+          "context_precision": 0.8875,
+          "context_recall": 0.9919,
+          "answer_correctness": 0.6848,
+          "ragas_score": 0.9048,
+          "n": 62
+        },
+        "by_type": {
+          "comparison": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.25,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.7264,
+            "context_precision": 0.9389,
+            "context_recall": 1.0,
+            "answer_correctness": 0.8219,
+            "ragas_score": 0.9163,
+            "n": 4
+          },
+          "factoid": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.7942,
+            "context_precision": 0.9311,
+            "context_recall": 1.0,
+            "answer_correctness": 0.7088,
+            "ragas_score": 0.9313,
+            "n": 37
+          },
+          "multi-hop": {
+            "hit@5": 1.0,
+            "recall@5": 0.75,
+            "precision@5": 0.3,
+            "mrr": 1.0,
+            "ndcg@5": 0.7865,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.6498,
+            "context_precision": 0.925,
+            "context_recall": 0.875,
+            "answer_correctness": 0.5798,
+            "ragas_score": 0.8624,
+            "n": 4
+          },
+          "multi-part": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.7824,
+            "context_precision": 0.6389,
+            "context_recall": 1.0,
+            "answer_correctness": 0.4482,
+            "ragas_score": 0.8553,
+            "n": 1
+          },
+          "paraphrase": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 0.95,
+            "ndcg@5": 0.9631,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.6122,
+            "context_precision": 0.6817,
+            "context_recall": 1.0,
+            "answer_correctness": 0.5622,
+            "ragas_score": 0.8235,
+            "n": 10
+          },
+          "reasoning": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.6815,
+            "context_precision": 0.9444,
+            "context_recall": 1.0,
+            "answer_correctness": 0.7587,
+            "ragas_score": 0.9065,
+            "n": 6
+          }
+        },
+        "latency_ms": {
+          "retrieval_p50": 0.99,
+          "generation_p50": 1.58
+        },
+        "label": "tfidf | k=5 | sentence:2/1"
+      },
+      "dense_lsa": {
+        "aggregate": {
+          "hit@5": 1.0,
+          "recall@5": 0.9839,
+          "precision@5": 0.2097,
+          "mrr": 1.0,
+          "ndcg@5": 0.9875,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.728,
+          "context_precision": 0.8619,
+          "context_recall": 0.9919,
+          "answer_correctness": 0.6859,
+          "ragas_score": 0.8955,
+          "n": 62
+        },
+        "by_type": {
+          "comparison": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.25,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.7261,
+            "context_precision": 0.9097,
+            "context_recall": 1.0,
+            "answer_correctness": 0.822,
+            "ragas_score": 0.9089,
+            "n": 4
+          },
+          "factoid": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.7773,
+            "context_precision": 0.9459,
+            "context_recall": 1.0,
+            "answer_correctness": 0.714,
+            "ragas_score": 0.9308,
+            "n": 37
+          },
+          "multi-hop": {
+            "hit@5": 1.0,
+            "recall@5": 0.75,
+            "precision@5": 0.3,
+            "mrr": 1.0,
+            "ndcg@5": 0.8065,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.6596,
+            "context_precision": 0.8542,
+            "context_recall": 0.875,
+            "answer_correctness": 0.5963,
+            "ragas_score": 0.8472,
+            "n": 4
+          },
+          "multi-part": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.7824,
+            "context_precision": 0.6389,
+            "context_recall": 1.0,
+            "answer_correctness": 0.4482,
+            "ragas_score": 0.8553,
+            "n": 1
+          },
+          "paraphrase": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.5993,
+            "context_precision": 0.5242,
+            "context_recall": 1.0,
+            "answer_correctness": 0.5621,
+            "ragas_score": 0.7809,
+            "n": 10
+          },
+          "reasoning": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.6764,
+            "context_precision": 0.9167,
+            "context_recall": 1.0,
+            "answer_correctness": 0.7279,
+            "ragas_score": 0.8983,
+            "n": 6
+          }
+        },
+        "latency_ms": {
+          "retrieval_p50": 0.82,
+          "generation_p50": 1.28
+        },
+        "label": "dense_lsa | k=5 | sentence:2/1"
+      },
+      "hybrid": {
+        "aggregate": {
+          "hit@5": 1.0,
+          "recall@5": 0.9919,
+          "precision@5": 0.2129,
+          "mrr": 1.0,
+          "ndcg@5": 0.9905,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7347,
+          "context_precision": 0.8944,
+          "context_recall": 0.9919,
+          "answer_correctness": 0.6895,
+          "ragas_score": 0.9053,
+          "n": 62
+        },
+        "by_type": {
+          "comparison": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.25,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.7528,
+            "context_precision": 1.0,
+            "context_recall": 1.0,
+            "answer_correctness": 0.8748,
+            "ragas_score": 0.9382,
+            "n": 4
+          },
+          "factoid": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.7889,
+            "context_precision": 0.9559,
+            "context_recall": 1.0,
+            "answer_correctness": 0.7097,
+            "ragas_score": 0.9362,
+            "n": 37
+          },
+          "multi-hop": {
+            "hit@5": 1.0,
+            "recall@5": 0.875,
+            "precision@5": 0.35,
+            "mrr": 1.0,
+            "ndcg@5": 0.8525,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.6498,
+            "context_precision": 0.9583,
+            "context_recall": 0.875,
+            "answer_correctness": 0.5798,
+            "ragas_score": 0.8708,
+            "n": 4
+          },
+          "multi-part": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.7824,
+            "context_precision": 0.6389,
+            "context_recall": 1.0,
+            "answer_correctness": 0.4482,
+            "ragas_score": 0.8553,
+            "n": 1
+          },
+          "paraphrase": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.5878,
+            "context_precision": 0.6117,
+            "context_recall": 1.0,
+            "answer_correctness": 0.5667,
+            "ragas_score": 0.7999,
+            "n": 10
+          },
+          "reasoning": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.6815,
+            "context_precision": 0.9167,
+            "context_recall": 1.0,
+            "answer_correctness": 0.7587,
+            "ragas_score": 0.8995,
+            "n": 6
+          }
+        },
+        "latency_ms": {
+          "retrieval_p50": 1.21,
+          "generation_p50": 1.42
+        },
+        "label": "hybrid | k=5 | sentence:2/1"
+      },
+      "bm25_rerank": {
+        "aggregate": {
+          "hit@5": 1.0,
+          "recall@5": 0.9839,
+          "precision@5": 0.2097,
+          "mrr": 0.9677,
+          "ndcg@5": 0.9617,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7382,
+          "context_precision": 0.8848,
+          "context_recall": 0.9516,
+          "answer_correctness": 0.6574,
+          "ragas_score": 0.8937,
+          "n": 62
+        },
+        "by_type": {
+          "comparison": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.25,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.7264,
+            "context_precision": 0.9389,
+            "context_recall": 1.0,
+            "answer_correctness": 0.8219,
+            "ragas_score": 0.9163,
+            "n": 4
+          },
+          "factoid": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 0.973,
+            "ndcg@5": 0.98,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.7898,
+            "context_precision": 0.9369,
+            "context_recall": 0.973,
+            "answer_correctness": 0.675,
+            "ragas_score": 0.9249,
+            "n": 37
+          },
+          "multi-hop": {
+            "hit@5": 1.0,
+            "recall@5": 0.75,
+            "precision@5": 0.3,
+            "mrr": 1.0,
+            "ndcg@5": 0.7758,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.6498,
+            "context_precision": 0.925,
+            "context_recall": 0.75,
+            "answer_correctness": 0.5798,
+            "ragas_score": 0.8312,
+            "n": 4
+          },
+          "multi-part": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.7824,
+            "context_precision": 0.0,
+            "context_recall": 0.0,
+            "answer_correctness": 0.4482,
+            "ragas_score": 0.4456,
+            "n": 1
+          },
+          "paraphrase": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 0.95,
+            "ndcg@5": 0.9631,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.6132,
+            "context_precision": 0.7367,
+            "context_recall": 1.0,
+            "answer_correctness": 0.536,
+            "ragas_score": 0.8375,
+            "n": 10
+          },
+          "reasoning": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 0.9167,
+            "ndcg@5": 0.9385,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.688,
+            "context_precision": 0.8944,
+            "context_recall": 1.0,
+            "answer_correctness": 0.7281,
+            "ragas_score": 0.8956,
+            "n": 6
+          }
+        },
+        "latency_ms": {
+          "retrieval_p50": 3.21,
+          "generation_p50": 1.4
+        },
+        "label": "bm25_rerank | k=5 | sentence:2/1"
+      },
+      "hybrid_rerank": {
+        "aggregate": {
+          "hit@5": 1.0,
+          "recall@5": 0.9839,
+          "precision@5": 0.2097,
+          "mrr": 0.9758,
+          "ndcg@5": 0.9677,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7382,
+          "context_precision": 0.8703,
+          "context_recall": 0.9516,
+          "answer_correctness": 0.6574,
+          "ragas_score": 0.89,
+          "n": 62
+        },
+        "by_type": {
+          "comparison": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.25,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.7264,
+            "context_precision": 0.9514,
+            "context_recall": 1.0,
+            "answer_correctness": 0.8219,
+            "ragas_score": 0.9194,
+            "n": 4
+          },
+          "factoid": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 0.973,
+            "ndcg@5": 0.98,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.7898,
+            "context_precision": 0.9302,
+            "context_recall": 0.973,
+            "answer_correctness": 0.675,
+            "ragas_score": 0.9233,
+            "n": 37
+          },
+          "multi-hop": {
+            "hit@5": 1.0,
+            "recall@5": 0.75,
+            "precision@5": 0.3,
+            "mrr": 1.0,
+            "ndcg@5": 0.7758,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.6498,
+            "context_precision": 0.925,
+            "context_recall": 0.75,
+            "answer_correctness": 0.5798,
+            "ragas_score": 0.8312,
+            "n": 4
+          },
+          "multi-part": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.7824,
+            "context_precision": 0.0,
+            "context_recall": 0.0,
+            "answer_correctness": 0.4482,
+            "ragas_score": 0.4456,
+            "n": 1
+          },
+          "paraphrase": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.6132,
+            "context_precision": 0.6617,
+            "context_recall": 1.0,
+            "answer_correctness": 0.536,
+            "ragas_score": 0.8187,
+            "n": 10
+          },
+          "reasoning": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr": 0.9167,
+            "ndcg@5": 0.9385,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.688,
+            "context_precision": 0.9037,
+            "context_recall": 1.0,
+            "answer_correctness": 0.7281,
+            "ragas_score": 0.8979,
+            "n": 6
+          }
+        },
+        "latency_ms": {
+          "retrieval_p50": 4.06,
+          "generation_p50": 1.38
+        },
+        "label": "hybrid_rerank | k=5 | sentence:2/1"
+      }
+    },
+    "hard": {
+      "bm25": {
+        "aggregate": {
+          "hit@5": 0.6667,
+          "recall@5": 0.6667,
+          "precision@5": 0.1333,
+          "mrr": 0.5667,
+          "ndcg@5": 0.5918,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4528,
+          "context_precision": 0.3761,
+          "context_recall": 0.5,
+          "answer_correctness": 0.3019,
+          "ragas_score": 0.5822,
+          "n": 30
+        },
+        "by_type": {
+          "paraphrase": {
+            "hit@5": 0.6667,
+            "recall@5": 0.6667,
+            "precision@5": 0.1333,
+            "mrr": 0.5667,
+            "ndcg@5": 0.5918,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.4528,
+            "context_precision": 0.3761,
+            "context_recall": 0.5,
+            "answer_correctness": 0.3019,
+            "ragas_score": 0.5822,
+            "n": 30
+          }
+        },
+        "latency_ms": {
+          "retrieval_p50": 0.26,
+          "generation_p50": 1.65
+        },
+        "label": "bm25 | k=5 | sentence:2/1"
+      },
+      "tfidf": {
+        "aggregate": {
+          "hit@5": 0.6333,
+          "recall@5": 0.6333,
+          "precision@5": 0.1267,
+          "mrr": 0.5833,
+          "ndcg@5": 0.5964,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4556,
+          "context_precision": 0.3983,
+          "context_recall": 0.5,
+          "answer_correctness": 0.2972,
+          "ragas_score": 0.5885,
+          "n": 30
+        },
+        "by_type": {
+          "paraphrase": {
+            "hit@5": 0.6333,
+            "recall@5": 0.6333,
+            "precision@5": 0.1267,
+            "mrr": 0.5833,
+            "ndcg@5": 0.5964,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.4556,
+            "context_precision": 0.3983,
+            "context_recall": 0.5,
+            "answer_correctness": 0.2972,
+            "ragas_score": 0.5885,
+            "n": 30
+          }
+        },
+        "latency_ms": {
+          "retrieval_p50": 1.21,
+          "generation_p50": 2.04
+        },
+        "label": "tfidf | k=5 | sentence:2/1"
+      },
+      "dense_lsa": {
+        "aggregate": {
+          "hit@5": 0.5667,
+          "recall@5": 0.5667,
+          "precision@5": 0.1133,
+          "mrr": 0.4944,
+          "ndcg@5": 0.5131,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4541,
+          "context_precision": 0.3444,
+          "context_recall": 0.4333,
+          "answer_correctness": 0.246,
+          "ragas_score": 0.5579,
+          "n": 30
+        },
+        "by_type": {
+          "paraphrase": {
+            "hit@5": 0.5667,
+            "recall@5": 0.5667,
+            "precision@5": 0.1133,
+            "mrr": 0.4944,
+            "ndcg@5": 0.5131,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.4541,
+            "context_precision": 0.3444,
+            "context_recall": 0.4333,
+            "answer_correctness": 0.246,
+            "ragas_score": 0.5579,
+            "n": 30
+          }
+        },
+        "latency_ms": {
+          "retrieval_p50": 0.91,
+          "generation_p50": 1.47
+        },
+        "label": "dense_lsa | k=5 | sentence:2/1"
+      },
+      "hybrid": {
+        "aggregate": {
+          "hit@5": 0.6,
+          "recall@5": 0.6,
+          "precision@5": 0.12,
+          "mrr": 0.5111,
+          "ndcg@5": 0.5341,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4559,
+          "context_precision": 0.3511,
+          "context_recall": 0.5,
+          "answer_correctness": 0.2805,
+          "ragas_score": 0.5767,
+          "n": 30
+        },
+        "by_type": {
+          "paraphrase": {
+            "hit@5": 0.6,
+            "recall@5": 0.6,
+            "precision@5": 0.12,
+            "mrr": 0.5111,
+            "ndcg@5": 0.5341,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.4559,
+            "context_precision": 0.3511,
+            "context_recall": 0.5,
+            "answer_correctness": 0.2805,
+            "ragas_score": 0.5767,
+            "n": 30
+          }
+        },
+        "latency_ms": {
+          "retrieval_p50": 1.26,
+          "generation_p50": 1.48
+        },
+        "label": "hybrid | k=5 | sentence:2/1"
+      },
+      "bm25_rerank": {
+        "aggregate": {
+          "hit@5": 0.6667,
+          "recall@5": 0.6667,
+          "precision@5": 0.1333,
+          "mrr": 0.5472,
+          "ndcg@5": 0.5774,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4469,
+          "context_precision": 0.3678,
+          "context_recall": 0.4833,
+          "answer_correctness": 0.2855,
+          "ragas_score": 0.5745,
+          "n": 30
+        },
+        "by_type": {
+          "paraphrase": {
+            "hit@5": 0.6667,
+            "recall@5": 0.6667,
+            "precision@5": 0.1333,
+            "mrr": 0.5472,
+            "ndcg@5": 0.5774,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.4469,
+            "context_precision": 0.3678,
+            "context_recall": 0.4833,
+            "answer_correctness": 0.2855,
+            "ragas_score": 0.5745,
+            "n": 30
+          }
+        },
+        "latency_ms": {
+          "retrieval_p50": 2.74,
+          "generation_p50": 1.17
+        },
+        "label": "bm25_rerank | k=5 | sentence:2/1"
+      },
+      "hybrid_rerank": {
+        "aggregate": {
+          "hit@5": 0.7,
+          "recall@5": 0.6833,
+          "precision@5": 0.14,
+          "mrr": 0.5556,
+          "ndcg@5": 0.5862,
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.4488,
+          "context_precision": 0.3678,
+          "context_recall": 0.4833,
+          "answer_correctness": 0.293,
+          "ragas_score": 0.575,
+          "n": 30
+        },
+        "by_type": {
+          "paraphrase": {
+            "hit@5": 0.7,
+            "recall@5": 0.6833,
+            "precision@5": 0.14,
+            "mrr": 0.5556,
+            "ndcg@5": 0.5862,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.4488,
+            "context_precision": 0.3678,
+            "context_recall": 0.4833,
+            "answer_correctness": 0.293,
+            "ragas_score": 0.575,
+            "n": 30
+          }
+        },
+        "latency_ms": {
+          "retrieval_p50": 4.36,
+          "generation_p50": 1.48
+        },
+        "label": "hybrid_rerank | k=5 | sentence:2/1"
+      }
+    }
+  },
+  "recall_curves": {
+    "standard": {
+      "bm25": {
+        "k": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "hit": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "recall": [
+          0.9596774193548387,
+          0.9758064516129032,
+          0.9838709677419355,
+          0.9838709677419355,
+          0.9838709677419355,
+          0.9838709677419355,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ndcg": [
+          1.0,
+          0.9812813157789738,
+          0.9862260512045017,
+          0.9862260512045017,
+          0.9862260512045017,
+          0.9862260512045017,
+          0.9928190317718723,
+          0.9928190317718723,
+          0.9928190317718723,
+          0.9928190317718723
+        ],
+        "mrr": 1.0
+      },
+      "tfidf": {
+        "k": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "hit": [
+          0.9838709677419355,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "recall": [
+          0.9435483870967742,
+          0.9758064516129032,
+          0.9838709677419355,
+          0.9838709677419355,
+          0.9838709677419355,
+          0.9838709677419355,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ndcg": [
+          0.9838709677419355,
+          0.975328569868836,
+          0.980273305294364,
+          0.980273305294364,
+          0.980273305294364,
+          0.980273305294364,
+          0.9868662858617344,
+          0.9868662858617344,
+          0.9868662858617344,
+          0.9868662858617344
+        ],
+        "mrr": 0.9919354838709677
+      },
+      "dense_lsa": {
+        "k": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "hit": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "recall": [
+          0.9596774193548387,
+          0.9838709677419355,
+          0.9838709677419355,
+          0.9919354838709677,
+          0.9919354838709677,
+          0.9919354838709677,
+          0.9919354838709677,
+          0.9919354838709677,
+          1.0,
+          1.0
+        ],
+        "ndcg": [
+          1.0,
+          0.9875208771859826,
+          0.9875208771859826,
+          0.9917800404532824,
+          0.9917800404532824,
+          0.9917800404532824,
+          0.9917800404532824,
+          0.9917800404532824,
+          0.9947570678206948,
+          0.9947570678206948
+        ],
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "k": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "hit": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "recall": [
+          0.9596774193548387,
+          0.9758064516129032,
+          0.9838709677419355,
+          0.9919354838709677,
+          0.9919354838709677,
+          0.9919354838709677,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ndcg": [
+          1.0,
+          0.9812813157789738,
+          0.9862260512045017,
+          0.9904852144718015,
+          0.9904852144718015,
+          0.9904852144718015,
+          0.9937817047554868,
+          0.9937817047554868,
+          0.9937817047554868,
+          0.9937817047554868
+        ],
+        "mrr": 1.0
+      },
+      "bm25_rerank": {
+        "k": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "hit": [
+          0.9354838709677419,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "recall": [
+          0.8951612903225806,
+          0.9758064516129032,
+          0.9758064516129032,
+          0.9838709677419355,
+          0.9838709677419355,
+          0.9919354838709677,
+          0.9919354838709677,
+          0.9919354838709677,
+          1.0,
+          1.0
+        ],
+        "ndcg": [
+          0.9354838709677419,
+          0.9574703321384227,
+          0.9574703321384227,
+          0.9617294954057226,
+          0.9617294954057226,
+          0.9652521959995639,
+          0.9652521959995639,
+          0.9652521959995639,
+          0.9682292233669763,
+          0.9682292233669763
+        ],
+        "mrr": 0.967741935483871
+      },
+      "hybrid_rerank": {
+        "k": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "hit": [
+          0.9516129032258065,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "recall": [
+          0.9112903225806451,
+          0.9758064516129032,
+          0.9758064516129032,
+          0.9838709677419355,
+          0.9838709677419355,
+          0.9919354838709677,
+          0.9919354838709677,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ndcg": [
+          0.9516129032258065,
+          0.9634230780485604,
+          0.9634230780485604,
+          0.9676822413158603,
+          0.9676822413158603,
+          0.9712049419097016,
+          0.9712049419097016,
+          0.9743247226132061,
+          0.9743247226132061,
+          0.9743247226132061
+        ],
+        "mrr": 0.9758064516129032
+      }
+    },
+    "hard": {
+      "bm25": {
+        "k": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "hit": [
+          0.5,
+          0.6,
+          0.6,
+          0.7,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8333333333333334,
+          0.8666666666666667
+        ],
+        "recall": [
+          0.5,
+          0.6,
+          0.6,
+          0.7,
+          0.7833333333333333,
+          0.7833333333333333,
+          0.7833333333333333,
+          0.7833333333333333,
+          0.8166666666666667,
+          0.85
+        ],
+        "ndcg": [
+          0.5,
+          0.5630929753571458,
+          0.5630929753571458,
+          0.606160631164485,
+          0.6398574087390977,
+          0.6398574087390977,
+          0.6398574087390977,
+          0.6398574087390977,
+          0.6498917419278971,
+          0.6595272361384933
+        ],
+        "mrr": 0.602037037037037
+      },
+      "tfidf": {
+        "k": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "hit": [
+          0.5333333333333333,
+          0.6333333333333333,
+          0.6333333333333333,
+          0.6666666666666666,
+          0.7333333333333333,
+          0.8,
+          0.8,
+          0.8,
+          0.8333333333333334,
+          0.8666666666666667
+        ],
+        "recall": [
+          0.5333333333333333,
+          0.6333333333333333,
+          0.6333333333333333,
+          0.6666666666666666,
+          0.7333333333333333,
+          0.7833333333333333,
+          0.7833333333333333,
+          0.7833333333333333,
+          0.8166666666666667,
+          0.85
+        ],
+        "ndcg": [
+          0.5333333333333333,
+          0.5964263086904791,
+          0.5964263086904791,
+          0.6107821939595922,
+          0.6365723811085616,
+          0.6557262019061011,
+          0.6557262019061011,
+          0.6557262019061011,
+          0.6657605350949005,
+          0.6753960293054969
+        ],
+        "mrr": 0.6231481481481481
+      },
+      "dense_lsa": {
+        "k": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "hit": [
+          0.43333333333333335,
+          0.5333333333333333,
+          0.6,
+          0.6666666666666666,
+          0.7,
+          0.7,
+          0.7666666666666667,
+          0.8,
+          0.8666666666666667,
+          0.8666666666666667
+        ],
+        "recall": [
+          0.43333333333333335,
+          0.5333333333333333,
+          0.6,
+          0.6666666666666666,
+          0.7,
+          0.7,
+          0.75,
+          0.7833333333333333,
+          0.85,
+          0.85
+        ],
+        "ndcg": [
+          0.43333333333333335,
+          0.4964263086904791,
+          0.5297596420238124,
+          0.5584714125620387,
+          0.5713665061365234,
+          0.5713665061365234,
+          0.5892903638339174,
+          0.5998058597267749,
+          0.6198745261043737,
+          0.6198745261043737
+        ],
+        "mrr": 0.5499867724867724
+      },
+      "hybrid": {
+        "k": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "hit": [
+          0.43333333333333335,
+          0.5666666666666667,
+          0.6,
+          0.6666666666666666,
+          0.7333333333333333,
+          0.7666666666666667,
+          0.7666666666666667,
+          0.8333333333333334,
+          0.8333333333333334,
+          0.8666666666666667
+        ],
+        "recall": [
+          0.43333333333333335,
+          0.5666666666666667,
+          0.6,
+          0.6666666666666666,
+          0.7166666666666667,
+          0.75,
+          0.75,
+          0.8166666666666667,
+          0.8166666666666667,
+          0.85
+        ],
+        "ndcg": [
+          0.43333333333333335,
+          0.5174573004761943,
+          0.534123967142861,
+          0.5628357376810873,
+          0.5836374216812151,
+          0.5955109945848158,
+          0.5955109945848158,
+          0.6165419863705311,
+          0.6165419863705311,
+          0.6261774805811274
+        ],
+        "mrr": 0.5583333333333333
+      },
+      "bm25_rerank": {
+        "k": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "hit": [
+          0.4666666666666667,
+          0.5666666666666667,
+          0.6333333333333333,
+          0.6666666666666666,
+          0.8,
+          0.8,
+          0.8,
+          0.8333333333333334,
+          0.8666666666666667,
+          0.8666666666666667
+        ],
+        "recall": [
+          0.4666666666666667,
+          0.5666666666666667,
+          0.6333333333333333,
+          0.6666666666666666,
+          0.7833333333333333,
+          0.7833333333333333,
+          0.7833333333333333,
+          0.8166666666666667,
+          0.85,
+          0.85
+        ],
+        "ndcg": [
+          0.4666666666666667,
+          0.5297596420238124,
+          0.5630929753571458,
+          0.5774488606262589,
+          0.6240407317753562,
+          0.6240407317753562,
+          0.6240407317753562,
+          0.6345562276682138,
+          0.6445905608570133,
+          0.6445905608570133
+        ],
+        "mrr": 0.5817592592592592
+      },
+      "hybrid_rerank": {
+        "k": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "hit": [
+          0.4666666666666667,
+          0.5666666666666667,
+          0.6333333333333333,
+          0.7,
+          0.8,
+          0.8,
+          0.8,
+          0.8333333333333334,
+          0.8666666666666667,
+          0.8666666666666667
+        ],
+        "recall": [
+          0.4666666666666667,
+          0.5666666666666667,
+          0.6333333333333333,
+          0.6833333333333333,
+          0.7833333333333333,
+          0.7833333333333333,
+          0.7833333333333333,
+          0.8166666666666667,
+          0.85,
+          0.85
+        ],
+        "ndcg": [
+          0.4666666666666667,
+          0.5297596420238124,
+          0.5630929753571458,
+          0.5862511313786786,
+          0.6249364121021327,
+          0.6249364121021327,
+          0.6249364121021327,
+          0.6354519079949904,
+          0.6454862411837897,
+          0.6454862411837897
+        ],
+        "mrr": 0.5834259259259259
+      }
+    }
+  },
+  "eval_sets": {
+    "standard": 62,
+    "hard": 30
+  },
+  "best_config": {
+    "retriever": "tfidf",
+    "k": 5,
+    "combined_ragas": 0.7467
+  },
+  "ranking": [
+    [
+      "tfidf",
+      0.7467
+    ],
+    [
+      "bm25",
+      0.7413
+    ],
+    [
+      "hybrid",
+      0.741
+    ],
+    [
+      "bm25_rerank",
+      0.7341
+    ],
+    [
+      "hybrid_rerank",
+      0.7325
+    ],
+    [
+      "dense_lsa",
+      0.7267
+    ]
+  ],
+  "sweep_set": "hard",
+  "chunk_sweep": [
+    {
+      "label": "1 sent / 0 overlap",
+      "config": {
+        "retriever": "tfidf",
+        "k": 5,
+        "chunk_strategy": "sentence",
+        "chunk_size": 1,
+        "chunk_overlap": 0,
+        "generator": "extractive"
+      },
+      "aggregate": {
+        "hit@5": 0.6667,
+        "recall@5": 0.6667,
+        "precision@5": 0.1333,
+        "mrr": 0.55,
+        "ndcg@5": 0.5798,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4825,
+        "context_precision": 0.2194,
+        "context_recall": 0.2667,
+        "answer_correctness": 0.3032,
+        "ragas_score": 0.4921,
+        "n": 30
+      },
+      "chunks": 252,
+      "avg_chunk_tokens": 17.4
+    },
+    {
+      "label": "2 sent / 1 overlap",
+      "config": {
+        "retriever": "tfidf",
+        "k": 5,
+        "chunk_strategy": "sentence",
+        "chunk_size": 2,
+        "chunk_overlap": 1,
+        "generator": "extractive"
+      },
+      "aggregate": {
+        "hit@5": 0.6333,
+        "recall@5": 0.6333,
+        "precision@5": 0.1267,
+        "mrr": 0.5833,
+        "ndcg@5": 0.5964,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4556,
+        "context_precision": 0.3983,
+        "context_recall": 0.5,
+        "answer_correctness": 0.2972,
+        "ragas_score": 0.5885,
+        "n": 30
+      },
+      "chunks": 198,
+      "avg_chunk_tokens": 35.3
+    },
+    {
+      "label": "3 sent / 1 overlap",
+      "config": {
+        "retriever": "tfidf",
+        "k": 5,
+        "chunk_strategy": "sentence",
+        "chunk_size": 3,
+        "chunk_overlap": 1,
+        "generator": "extractive"
+      },
+      "aggregate": {
+        "hit@5": 0.7333,
+        "recall@5": 0.7167,
+        "precision@5": 0.1467,
+        "mrr": 0.5994,
+        "ndcg@5": 0.6272,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4685,
+        "context_precision": 0.4833,
+        "context_recall": 0.55,
+        "answer_correctness": 0.2854,
+        "ragas_score": 0.6255,
+        "n": 30
+      },
+      "chunks": 113,
+      "avg_chunk_tokens": 47.6
+    },
+    {
+      "label": "4 sent / 2 overlap",
+      "config": {
+        "retriever": "tfidf",
+        "k": 5,
+        "chunk_strategy": "sentence",
+        "chunk_size": 4,
+        "chunk_overlap": 2,
+        "generator": "extractive"
+      },
+      "aggregate": {
+        "hit@5": 0.6667,
+        "recall@5": 0.6667,
+        "precision@5": 0.1333,
+        "mrr": 0.5983,
+        "ndcg@5": 0.6149,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4697,
+        "context_precision": 0.5389,
+        "context_recall": 0.6,
+        "answer_correctness": 0.2731,
+        "ragas_score": 0.6522,
+        "n": 30
+      },
+      "chunks": 85,
+      "avg_chunk_tokens": 63.8
+    },
+    {
+      "label": "40 words / 10 overlap",
+      "config": {
+        "retriever": "tfidf",
+        "k": 5,
+        "chunk_strategy": "fixed",
+        "chunk_size": 40,
+        "chunk_overlap": 10,
+        "generator": "extractive"
+      },
+      "aggregate": {
+        "hit@5": 0.8,
+        "recall@5": 0.7833,
+        "precision@5": 0.16,
+        "mrr": 0.6472,
+        "ndcg@5": 0.6796,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4797,
+        "context_precision": 0.4122,
+        "context_recall": 0.55,
+        "answer_correctness": 0.2989,
+        "ragas_score": 0.6105,
+        "n": 30
+      },
+      "chunks": 152,
+      "avg_chunk_tokens": 35.2
+    },
+    {
+      "label": "80 words / 20 overlap",
+      "config": {
+        "retriever": "tfidf",
+        "k": 5,
+        "chunk_strategy": "fixed",
+        "chunk_size": 80,
+        "chunk_overlap": 20,
+        "generator": "extractive"
+      },
+      "aggregate": {
+        "hit@5": 0.7667,
+        "recall@5": 0.7667,
+        "precision@5": 0.1533,
+        "mrr": 0.5856,
+        "ndcg@5": 0.6299,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4831,
+        "context_precision": 0.5367,
+        "context_recall": 0.6833,
+        "answer_correctness": 0.2896,
+        "ragas_score": 0.6758,
+        "n": 30
+      },
+      "chunks": 83,
+      "avg_chunk_tokens": 59.7
+    },
+    {
+      "label": "whole doc",
+      "config": {
+        "retriever": "tfidf",
+        "k": 5,
+        "chunk_strategy": "document",
+        "chunk_size": 1,
+        "chunk_overlap": 0,
+        "generator": "extractive"
+      },
+      "aggregate": {
+        "hit@5": 0.7667,
+        "recall@5": 0.75,
+        "precision@5": 0.1533,
+        "mrr": 0.6061,
+        "ndcg@5": 0.6401,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4737,
+        "context_precision": 0.6061,
+        "context_recall": 0.75,
+        "answer_correctness": 0.2964,
+        "ragas_score": 0.7075,
+        "n": 30
+      },
+      "chunks": 54,
+      "avg_chunk_tokens": 81.0
+    }
+  ],
+  "metric_validation": {
+    "clean": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.74,
+      "context_precision": 0.8875,
+      "context_recall": 0.9919,
+      "answer_correctness": 0.6848
+    },
+    "hallucination_injected": {
+      "faithfulness": 0.5882,
+      "answer_relevancy": 0.7391,
+      "context_precision": 0.8875,
+      "context_recall": 0.9919,
+      "answer_correctness": 0.5861
+    },
+    "answer_swapped": {
+      "faithfulness": 0.0161,
+      "answer_relevancy": 0.0304,
+      "context_precision": 0.8875,
+      "context_recall": 0.9919,
+      "answer_correctness": 0.0082
+    },
+    "contexts_swapped": {
+      "faithfulness": 0.0161,
+      "answer_relevancy": 0.74,
+      "context_precision": 0.0052,
+      "context_recall": 0.0161,
+      "answer_correctness": 0.6848
+    }
+  },
+  "reranker": {
+    "n_pairs": 15840,
+    "n_queries": 792,
+    "positive_rate": 0.08623737373737374,
+    "train_pairs": 13040,
+    "val_pairs": 2800,
+    "val_docs": [
+      "D04",
+      "D05",
+      "D07",
+      "D10",
+      "D21",
+      "D24",
+      "D26",
+      "D35",
+      "D38",
+      "D42"
+    ],
+    "best_epoch": 10,
+    "val_auc": 0.9977408854166666,
+    "val_mrr_reranked": 0.9685714285714285,
+    "val_mrr_first_stage": 0.9230392156862747,
+    "feature_importance": {
+      "bm25_norm": 0.0813,
+      "tfidf_cos": 0.0238,
+      "lsa_cos": 0.0087,
+      "query_coverage": 0.0035,
+      "bigram_coverage": 0.0,
+      "title_overlap": 0.0012,
+      "inv_base_rank": 0.0083,
+      "log_len": 0.0089,
+      "best_sentence_coverage": 0.2399
+    }
+  },
+  "corpus": {
+    "documents": 54,
+    "chunks": 198,
+    "avg_chunk_tokens": 35.3,
+    "min_chunk_tokens": 17,
+    "max_chunk_tokens": 58
+  },
+  "worst_questions": [
+    {
+      "set": "hard",
+      "qid": "H15",
+      "question": "Is it safe to send the same update call twice if the network timed out?",
+      "type": "paraphrase",
+      "hit@5": 0.0,
+      "context_recall": 0.0,
+      "answer_correctness": 0.0,
+      "retrieved_docs": [
+        "D17",
+        "D47",
+        "D03",
+        "D06"
+      ],
+      "gold_docs": [
+        "D21"
+      ],
+      "answer": "Indexes speed up reads but slow down writes, because every insert and update must also update each index. The smallest deployable unit in Kubernetes is the pod, which wraps one or more containers that share a network namespace and storage volumes."
+    },
+    {
+      "set": "hard",
+      "qid": "H22",
+      "question": "The bot confidently states things that are not in any of our documents. What is this called?",
+      "type": "paraphrase",
+      "hit@5": 0.0,
+      "context_recall": 0.0,
+      "answer_correctness": 0.0,
+      "retrieved_docs": [
+        "D06",
+        "D07",
+        "D26",
+        "D30"
+      ],
+      "gold_docs": [
+        "D31"
+      ],
+      "answer": "S3 is designed for 99.999999999 percent durability, often called eleven nines, by storing data redundantly across multiple Availability Zones. Amazon Elastic Compute Cloud, or EC2, provides resizable virtual servers called instances."
+    },
+    {
+      "set": "hard",
+      "qid": "H26",
+      "question": "After an outage, how should we write up what happened without pointing fingers?",
+      "type": "paraphrase",
+      "hit@5": 0.0,
+      "context_recall": 0.0,
+      "answer_correctness": 0.0019,
+      "retrieved_docs": [
+        "D23",
+        "D31",
+        "D18",
+        "D40"
+      ],
+      "gold_docs": [
+        "D50"
+      ],
+      "answer": "A branch is a lightweight movable pointer to a commit."
+    },
+    {
+      "set": "hard",
+      "qid": "H05",
+      "question": "What's the cheapest way to get compute if my batch jobs can tolerate being killed?",
+      "type": "paraphrase",
+      "hit@5": 0.0,
+      "context_recall": 0.0,
+      "answer_correctness": 0.0045,
+      "retrieved_docs": [
+        "D46",
+        "D21",
+        "D12",
+        "D04"
+      ],
+      "gold_docs": [
+        "D07"
+      ],
+      "answer": "Jobs are grouped into stages that run in order, and jobs in the same stage run in parallel."
+    },
+    {
+      "set": "hard",
+      "qid": "H10",
+      "question": "How do I get a Slack message when CPU stays too high?",
+      "type": "paraphrase",
+      "hit@5": 0.0,
+      "context_recall": 0.0,
+      "answer_correctness": 0.0058,
+      "retrieved_docs": [
+        "D05",
+        "D21",
+        "D30",
+        "D20"
+      ],
+      "gold_docs": [
+        "D14"
+      ],
+      "answer": "By default it targets average CPU utilization, for example keeping pods at 70 percent CPU, and it can also use memory or custom metrics."
+    },
+    {
+      "set": "hard",
+      "qid": "H04",
+      "question": "Where should I put old backups I almost never read, to pay as little as possible?",
+      "type": "paraphrase",
+      "hit@5": 0.0,
+      "context_recall": 0.0,
+      "answer_correctness": 0.007,
+      "retrieved_docs": [
+        "D41",
+        "D21",
+        "D50"
+      ],
+      "gold_docs": [
+        "D06"
+      ],
+      "answer": "Resources are identified by URLs and manipulated with standard methods: GET reads, POST creates, PUT replaces, PATCH partially updates and DELETE removes. Automated backups allow point-in-time recovery within the retention period."
+    },
+    {
+      "set": "hard",
+      "qid": "H20",
+      "question": "Users search for 'car' but my docs say 'automobile' and nothing is found. Why?",
+      "type": "paraphrase",
+      "hit@5": 0.0,
+      "context_recall": 0.0,
+      "answer_correctness": 0.0096,
+      "retrieved_docs": [
+        "D09",
+        "D33",
+        "D15",
+        "D22"
+      ],
+      "gold_docs": [
+        "D26",
+        "D27"
+      ],
+      "answer": "Users represent people, roles represent identities that can be assumed by services or applications, and groups collect users that need the same permissions."
+    },
+    {
+      "set": "hard",
+      "qid": "H12",
+      "question": "My lookup on a column is slow even though the table is not huge. What should I check?",
+      "type": "paraphrase",
+      "hit@5": 0.0,
+      "context_recall": 0.0,
+      "answer_correctness": 0.0117,
+      "retrieved_docs": [
+        "D20",
+        "D40",
+        "D48",
+        "D10"
+      ],
+      "gold_docs": [
+        "D17"
+      ],
+      "answer": "Every table needs a partition key, and may also have a sort key. Kafka retains messages for a configurable period, seven days by default, even after they have been consumed."
+    }
+  ],
+  "runtime_s": 26.3,
+  "findings": [
+    {
+      "title": "Overall quality",
+      "severity": "info",
+      "text": "Best configuration is <b>tfidf</b> (k=5). Combined RAGAS score 0.747. On the standard set it reaches Hit@5 100.0%, context recall 99.2% and answer correctness 68.5%."
+    },
+    {
+      "title": "Large drop on paraphrased questions",
+      "severity": "high",
+      "text": "Hit@5 falls from 100.0% (standard) to 63.3% (hard, paraphrased) \u2014 a 36.7% gap. Context recall falls from 99.2% to 50.0%. Retrieval depends heavily on the user reusing the documents' own words; real users often don't."
+    },
+    {
+      "title": "Sparse vs dense retrieval",
+      "severity": "medium",
+      "text": "Hard-set MRR \u2014 bm25: 0.567, tfidf: 0.583, dense_lsa: 0.494, hybrid: 0.511. <b>tfidf</b> ranks best. The offline LSA 'dense' encoder does not beat keyword search here: with only 54 documents it cannot learn real synonyms, which is exactly what a pre-trained neural embedding model provides."
+    },
+    {
+      "title": "Learned reranker gives mixed results",
+      "severity": "medium",
+      "text": "On synthetic validation queries from unseen documents the MLP reranker lifts MRR 0.923 \u2192 0.969. On the real questions: bm25: hard Hit@5 0.67\u21920.67, hard MRR 0.567\u21920.547, standard MRR 1.000\u21920.968; hybrid: hard Hit@5 0.60\u21920.70, hard MRR 0.511\u21920.556, standard MRR 1.000\u21920.976. On easy questions it sometimes demotes an already-correct first result. Its top feature is <code>best_sentence_coverage</code> \u2014 it learned word-overlap cues from keyword-style synthetic queries, which only partly transfer to how people actually phrase questions."
+    },
+    {
+      "title": "Chunking matters",
+      "severity": "medium",
+      "text": "On the hard set the best chunking was <b>whole doc</b> (RAGAS 0.708, ~81 tokens) and the worst was <b>1 sent / 0 overlap</b> (0.492, ~17 tokens)."
+    },
+    {
+      "title": "Weakest question type: paraphrase",
+      "severity": "medium",
+      "text": "Answer correctness for 'paraphrase' questions is 56.2% (n=10), versus 68.5% overall. When the question shares few words with the document, both retrieval and the extractive answer selector latch onto sentences with overlapping words instead of the one that answers it."
+    },
+    {
+      "title": "The metrics themselves were validated",
+      "severity": "info",
+      "text": "Injecting a fabricated sentence dropped faithfulness 1.00 \u2192 0.59; swapping in another question's answer dropped answer relevancy 0.74 \u2192 0.03; swapping contexts dropped context recall 0.99 \u2192 0.02. Each metric reacts to the failure it is meant to catch."
+    },
+    {
+      "title": "Faithfulness is high by design",
+      "severity": "info",
+      "text": "Faithfulness is 100.0% because the default generator is extractive: it copies sentences from the context, so it cannot hallucinate. Switch to the LLM generator (see README) to measure a real model's hallucination rate."
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": "P1",
+      "title": "Add a pre-trained neural embedding model and use hybrid search",
+      "why": "Paraphrased questions lose 36.7% Hit@5.",
+      "how": "pip install sentence-transformers; the 'dense_sbert' retriever is detected automatically. Fuse it with BM25 via the existing hybrid RRF retriever."
+    },
+    {
+      "priority": "P1",
+      "title": "Add query rewriting / expansion",
+      "why": "Users describe symptoms ('restarts in a loop') rather than names ('startup probe').",
+      "how": "Before retrieval, have an LLM rewrite the question into 2\u20133 keyword-rich variants (multi-query or HyDE) and fuse the results."
+    },
+    {
+      "priority": "P2",
+      "title": "Retrain the reranker on question-shaped data",
+      "why": "It is trained on keyword fragments, so it over-weights word overlap.",
+      "how": "Generate natural-language questions per chunk with an LLM, or use a pre-trained cross-encoder (e.g. ms-marco-MiniLM-L-6-v2) instead of the feature MLP."
+    },
+    {
+      "priority": "P2",
+      "title": "Use the 'whole doc' chunking setting",
+      "why": "Highest RAGAS score on the hard set (0.708). Caveat: documents here are short (~80 tokens), so larger chunks win; on long documents re-run the sweep.",
+      "how": "chunk_strategy=document, chunk_size=1, chunk_overlap=0."
+    },
+    {
+      "priority": "P2",
+      "title": "Use an LLM generator for synthesis",
+      "why": "Answer correctness is 68.5%; extractive answers can't combine facts.",
+      "how": "Set RAG_LLM_BASE_URL / RAG_LLM_MODEL and run with --generator llm; keep watching faithfulness, which will no longer be 100% by construction."
+    },
+    {
+      "priority": "P3",
+      "title": "Grow the evaluation set and add it to CI",
+      "why": "92 questions give wide confidence intervals (\u00b1~10 points).",
+      "how": "Log real user questions, label gold documents, aim for 200+ items. The included GitHub Action fails the build if quality drops below thresholds."
+    },
+    {
+      "priority": "P3",
+      "title": "Cross-check with LLM-judged RAGAS",
+      "why": "Local metrics are lexical/semantic approximations of the LLM judge.",
+      "how": "pip install ragas langchain-openai, set OPENAI_API_KEY, run `python -m ragevals ragas`."
+    }
+  ]
+}

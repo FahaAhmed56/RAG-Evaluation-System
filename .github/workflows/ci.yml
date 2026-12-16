@@ -1,0 +1,29 @@
+name: RAG evaluation CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt pytest
+      - name: Unit tests
+        run: python -m pytest
+      - name: Quality gate (fails the build if RAG quality regresses)
+        run: python -m ragevals check --min-ragas 0.85 --min-hit 0.95
+      - name: Full benchmark + report
+        run: python -m ragevals benchmark --retrain
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: rag-evaluation-report
+          path: reports/

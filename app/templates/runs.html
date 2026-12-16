@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Runs{% endblock %}
+{% block content %}
+<h1>Evaluation runs</h1>
+<div class="sub">Every saved run, newest first. Open one to inspect each question, its retrieved chunks and claim-level verdicts.</div>
+<div class="card">
+{% if runs %}
+<table><tr><th>Run</th><th>Configuration</th><th class="n">Hit@k</th><th class="n">MRR</th><th class="n">Ctx prec</th><th class="n">Ctx recall</th><th class="n">Faithful</th><th class="n">Relevancy</th><th class="n">Correct</th><th class="n">RAGAS</th></tr>
+{% for r in runs %}{% set a = r.aggregate %}{% set hk = 'hit@%d'|format(r.k) %}
+<tr><td><a href="/runs/{{ r.run_id }}">{{ r.run_id }}</a><div class="small muted">{{ r.created_at[:16].replace('T',' ') }} · n={{ a.n }}</div></td>
+<td class="small">{{ r.label }}<div class="muted">eval set: {{ r.eval_set }}</div></td>
+{% for m in [hk,'mrr','context_precision','context_recall','faithfulness','answer_relevancy','answer_correctness','ragas_score'] %}
+<td class="n"><span class="chip {{ a[m]|score_class }}">{{ '%.2f'|format(a[m]) }}</span></td>{% endfor %}</tr>{% endfor %}
+</table>
+{% else %}<div class="empty">No runs yet — <a href="/evaluate">run an evaluation</a>.</div>{% endif %}
+</div>
+{% endblock %}

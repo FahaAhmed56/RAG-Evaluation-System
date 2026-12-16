@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% block title %}Playground{% endblock %}
+{% block content %}
+<h1>Playground</h1>
+<div class="sub">Ask any question against the knowledge base and see retrieval, the answer and live RAGAS scores. Add a reference answer to unlock context precision, context recall and correctness.</div>
+<div class="grid" style="grid-template-columns:360px 1fr">
+<div class="card">
+  <form id="f">
+    <div class="form-row"><label>Question</label><textarea name="question" rows="3" required>How do I stop the first request to my serverless function from being slow?</textarea></div>
+    <div class="form-row"><label>Reference answer (optional)</label><textarea name="reference" rows="3">A cold start causes the delay; provisioned concurrency keeps execution environments warm to avoid it.</textarea></div>
+    <div class="grid g2"><div class="form-row"><label>Retriever</label><select name="retriever">{% for r in retrievers %}<option {{ 'selected' if r=='hybrid' }}>{{ r }}</option>{% endfor %}</select></div>
+    <div class="form-row"><label>Top-k</label><input type="number" name="k" value="4" min="1" max="10"></div></div>
+    <button class="btn" id="go">Ask &amp; evaluate</button>
+  </form>
+  <p class="small muted" style="margin-top:14px">Try a paraphrase with no shared keywords, e.g. <i>"my container keeps getting killed while booting"</i>, and watch retrieval struggle.</p>
+</div>
+<div id="out"><div class="card empty">Results appear here.</div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+const NAMES={faithfulness:'Faithfulness',answer_relevancy:'Answer relevancy',context_precision:'Context precision',context_recall:'Context recall',answer_correctness:'Answer correctness'};
+async function ask(e){
+  e && e.preventDefault(); const btn=document.getElementById('go'); btn.disabled=true;
+  const data = Object.fromEntries(new FormData(document.getElementById('f')).entries());
+  const r = await (await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})).json();
+  btn.disabled=false; if(r.error){alert(r.error);return}
+  const scores = Object.entries(r.scores).map(([k,v])=>`<div class="card kpi"><div class="l">${NAMES[k]}</div><div class="v">${chip(v)}</div></div>`).join('');
+  const claims = r.claims.map(c=>`<div class="claim">${c.supported?'<span class="ok">✓ supported</span>':'<span class="no">✗ unsupported</span>'} (${c.score}) — ${esc(c.claim)}</div>`).join('');
+  const ctx = r.contexts.map(c=>`<div class="ctx ${c.useful===false?'useless':''}"><div class="meta"><b>#${c.rank}</b> ${c.chunk_id} · ${esc(c.title)} · score ${c.score}
+     ${c.useful===true?'<span class="chip good">useful</span>':c.useful===false?'<span class="chip bad">not useful</span>':''}</div>${esc(c.text)}</div>`).join('');
+  document.getElementById('out').innerHTML = `
+    <div class="grid" style="grid-template-columns:repeat(${Object.keys(r.scores).length},1fr)">${scores}</div>
+    <div class="card section"><h2>Answer <span class="small muted">· retrieval ${r.latency_ms.retrieval} ms · generation ${r.latency_ms.generation} ms</span></h2>
+      <div class="answer">${esc(r.answer)}</div><div style="margin-top:8px">${claims}</div></div>
+    <div class="card section"><h2>Retrieved context</h2>${ctx}</div>`;
+}
+document.getElementById('f').addEventListener('submit', ask);
+</script>{% endblock %}

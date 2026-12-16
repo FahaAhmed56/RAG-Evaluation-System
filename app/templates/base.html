@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}RAG Eval{% endblock %} · RAG Evaluation System</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="layout">
+<aside class="side">
+  <div class="logo"><div class="mark">RE</div>RAG Eval</div>
+  <nav class="nav">
+    <a href="{{ url_for('dashboard') }}" class="{{ 'active' if page=='dashboard' }}">📊 Dashboard</a>
+    <a href="{{ url_for('evaluate_page') }}" class="{{ 'active' if page=='evaluate' }}">▶️ Run evaluation</a>
+    <a href="{{ url_for('runs_page') }}" class="{{ 'active' if page=='runs' }}">🗂️ Runs &amp; questions</a>
+    <a href="{{ url_for('playground') }}" class="{{ 'active' if page=='playground' }}">💬 Playground</a>
+    <a href="{{ url_for('report') }}" target="_blank">📄 Full report</a>
+  </nav>
+  <div class="foot">Retrieval + RAGAS metrics<br>offline · deterministic</div>
+</aside>
+<main>{% block content %}{% endblock %}</main>
+</div>
+<script>
+async function pollJob(id, onTick){
+  while(true){
+    const r = await fetch('/api/jobs/'+id); const j = await r.json();
+    onTick(j); if(j.status!=='running') return j;
+    await new Promise(res=>setTimeout(res,400));
+  }
+}
+function chip(v){const c=v>=.75?'good':v>=.5?'mid':'bad';return `<span class="chip ${c}">${(+v).toFixed(2)}</span>`}
+function esc(s){return (s??'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+</script>
+{% block scripts %}{% endblock %}
+</body></html>

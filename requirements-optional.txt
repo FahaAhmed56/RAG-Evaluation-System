@@ -1,0 +1,5 @@
+# Neural dense retrieval (adds the 'dense_sbert' retriever automatically)
+sentence-transformers>=2.6
+# Official LLM-judged RAGAS scores (python -m ragevals ragas), needs OPENAI_API_KEY
+ragas>=0.2
+langchain-openai>=0.1

@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% block title %}Run evaluation{% endblock %}
+{% block content %}
+<h1>Run an evaluation</h1>
+<div class="sub">Pick a pipeline configuration and score it on an evaluation set. Every question is retrieved, answered and scored.</div>
+<div class="grid g2">
+<div class="card">
+  <form id="f">
+    <div class="grid g2">
+      <div class="form-row"><label>Retriever</label><select name="retriever">
+        {% for r in retrievers %}<option {{ 'selected' if r=='hybrid' }}>{{ r }}</option>{% endfor %}</select></div>
+      <div class="form-row"><label>Top-k chunks</label><input type="number" name="k" value="5" min="1" max="20"></div>
+      <div class="form-row"><label>Chunking strategy</label><select name="chunk_strategy">
+        <option value="sentence">sentence windows</option><option value="fixed">fixed word windows</option><option value="document">whole document</option></select></div>
+      <div class="form-row"><label>Eval set</label><select name="eval_set"><option value="standard">standard (62 Qs)</option><option value="hard">hard / paraphrased (30 Qs)</option></select></div>
+      <div class="form-row"><label>Chunk size (sentences or words)</label><input type="number" name="chunk_size" value="2" min="1"></div>
+      <div class="form-row"><label>Chunk overlap</label><input type="number" name="chunk_overlap" value="1" min="0"></div>
+    </div>
+    <div class="form-row"><label>Generator</label><select name="generator">
+      <option value="extractive">extractive (offline, deterministic)</option><option value="llm">LLM (OpenAI-compatible, needs RAG_LLM_* env vars)</option></select></div>
+    <button class="btn" id="go">Run evaluation</button>
+  </form>
+  <div id="status" style="display:none;margin-top:16px"><div class="small" id="stxt">Starting…</div><div class="progress"><div id="bar"></div></div></div>
+</div>
+<div class="card">
+  <h2>What gets measured</h2>
+  <table>
+  <tr><td><b>Hit@k / Recall@k / MRR / nDCG</b></td><td class="small">Did the retriever find the gold document, and how high did it rank it?</td></tr>
+  <tr><td><b>Context precision</b></td><td class="small">RAGAS — are useful chunks ranked above useless ones?</td></tr>
+  <tr><td><b>Context recall</b></td><td class="small">RAGAS — how much of the reference answer is in the retrieved text?</td></tr>
+  <tr><td><b>Faithfulness</b></td><td class="small">RAGAS — share of answer statements backed by the context (hallucination check).</td></tr>
+  <tr><td><b>Answer relevancy</b></td><td class="small">RAGAS — does the answer address the question?</td></tr>
+  <tr><td><b>Answer correctness</b></td><td class="small">Overlap + semantic similarity with the reference answer.</td></tr>
+  </table>
+  <p class="small muted">Tip: try <code>chunk size 1</code> vs <code>4</code> on the hard set to see context recall move.</p>
+</div></div>
+{% endblock %}
+{% block scripts %}<script>
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault(); const btn = document.getElementById('go'); btn.disabled = true;
+  const data = Object.fromEntries(new FormData(e.target).entries());
+  document.getElementById('status').style.display='block';
+  const res = await (await fetch('/api/evaluate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})).json();
+  if (res.error){alert(res.error); btn.disabled=false; return}
+  const j = await pollJob(res.job_id, j => {
+    if (j.total){ document.getElementById('bar').style.width = (100*j.done/j.total)+'%';
+      document.getElementById('stxt').textContent = `Scoring question ${j.done} of ${j.total}…`; }
+  });
+  if (j.status==='finished') location.href = '/runs/'+j.result.run_id;
+  else { document.getElementById('stxt').textContent = 'Error: '+j.error; btn.disabled=false; }
+});
+</script>{% endblock %}

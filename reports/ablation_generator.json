@@ -1,0 +1,38 @@
+[
+  {
+    "answer_type_prior": false,
+    "consensus_weight": 0.0,
+    "standard/tfidf": 0.6673,
+    "standard/hybrid": 0.6654,
+    "hard/tfidf": 0.2897,
+    "hard/hybrid": 0.2699,
+    "mean": 0.4731
+  },
+  {
+    "answer_type_prior": false,
+    "consensus_weight": 0.15,
+    "standard/tfidf": 0.6712,
+    "standard/hybrid": 0.6759,
+    "hard/tfidf": 0.2972,
+    "hard/hybrid": 0.2805,
+    "mean": 0.4812
+  },
+  {
+    "answer_type_prior": true,
+    "consensus_weight": 0.0,
+    "standard/tfidf": 0.6809,
+    "standard/hybrid": 0.679,
+    "hard/tfidf": 0.2897,
+    "hard/hybrid": 0.2699,
+    "mean": 0.4799
+  },
+  {
+    "answer_type_prior": true,
+    "consensus_weight": 0.15,
+    "standard/tfidf": 0.6848,
+    "standard/hybrid": 0.6895,
+    "hard/tfidf": 0.2972,
+    "hard/hybrid": 0.2805,
+    "mean": 0.488
+  }
+]

@@ -1,0 +1,56 @@
+{% extends "base.html" %}{% block title %}Run {{ run.run_id }}{% endblock %}
+{% block content %}{% set a = run.aggregate %}
+<h1>Run {{ run.run_id }}</h1>
+<div class="sub">{{ run.label }} · eval set <b>{{ run.eval_set or 'custom' }}</b> · {{ run.n_questions }} questions · {{ run.corpus.chunks }} chunks (avg {{ run.corpus.avg_chunk_tokens }} tokens) ·
+retrieval p50 {{ run.latency_ms.retrieval_p50 }} ms</div>
+<div class="grid g5">
+  <div class="card kpi"><div class="l">RAGAS score</div><div class="v">{{ '%.3f'|format(a.ragas_score) }}</div><div class="s">mean of 4 core metrics</div></div>
+  <div class="card kpi"><div class="l">Hit@{{ k }}</div><div class="v">{{ a['hit@%d'|format(k)]|pct }}</div><div class="s">MRR {{ '%.3f'|format(a.mrr) }}</div></div>
+  <div class="card kpi"><div class="l">Context recall</div><div class="v">{{ '%.3f'|format(a.context_recall) }}</div><div class="s">precision {{ '%.3f'|format(a.context_precision) }}</div></div>
+  <div class="card kpi"><div class="l">Faithfulness</div><div class="v">{{ '%.3f'|format(a.faithfulness) }}</div><div class="s">relevancy {{ '%.3f'|format(a.answer_relevancy) }}</div></div>
+  <div class="card kpi"><div class="l">Answer correctness</div><div class="v">{{ '%.3f'|format(a.answer_correctness) }}</div><div class="s">vs reference answers</div></div>
+</div>
+<div class="grid g2 section">
+  <div class="card"><h2>Metric summary</h2><img class="chart" src="/figures/run_{{ run.run_id }}.png"></div>
+  <div class="card"><h2>By question type</h2>
+  <table><tr><th>Type</th><th class="n">n</th><th class="n">Hit@{{ k }}</th><th class="n">Ctx recall</th><th class="n">Faithful</th><th class="n">Correct</th></tr>
+  {% for t, v in run.by_type.items() %}<tr><td>{{ t }}</td><td class="n">{{ v.n }}</td>
+  {% for m in ['hit@%d'|format(k),'context_recall','faithfulness','answer_correctness'] %}<td class="n"><span class="chip {{ v[m]|score_class }}">{{ '%.2f'|format(v[m]) }}</span></td>{% endfor %}</tr>{% endfor %}</table>
+  </div>
+</div>
+<div class="card section">
+  <h2>Questions <span class="muted small">— click a row to see retrieved chunks, the answer and claim verdicts</span></h2>
+  <div style="margin-bottom:10px"><label style="display:inline">Filter: </label>
+    <select id="flt" style="width:auto;padding:5px 8px"><option value="all">all</option><option value="miss">retrieval misses</option><option value="low">correctness &lt; 0.5</option></select></div>
+  <div class="qhead"><div>ID</div><div>Question</div><div>Hit</div><div>Ctx P</div><div>Ctx R</div><div>Faith</div><div>Correct</div></div>
+  {% for r in run.records %}{% set s = r.scores %}
+  <details class="q" data-hit="{{ s['hit@%d'|format(k)] }}" data-cor="{{ s.answer_correctness }}">
+    <summary><b>{{ r.qid }}</b><div>{{ r.question }} <span class="tag">{{ r.type }}</span></div>
+      {% for m in ['hit@%d'|format(k),'context_precision','context_recall','faithfulness','answer_correctness'] %}<div><span class="chip {{ s[m]|score_class }}">{{ '%.2f'|format(s[m]) }}</span></div>{% endfor %}
+    </summary>
+    <div class="body">
+      <div class="grid g2">
+        <div><label>Generated answer</label><div class="answer">{{ r.answer }}</div>
+          {% for c in r.answer_claims %}<div class="claim">{% if c.supported %}<span class="ok">✓ supported</span>{% else %}<span class="no">✗ unsupported</span>{% endif %} ({{ c.score }}) — {{ c.claim }}</div>{% endfor %}</div>
+        <div><label>Reference answer</label><div class="answer" style="background:#f0fdf4;border-color:#bbf7d0">{{ r.reference_answer }}</div>
+          {% for c in r.reference_claims %}<div class="claim">{% if c.supported %}<span class="ok">✓ in context</span>{% else %}<span class="no">✗ missing</span>{% endif %} — {{ c.claim }}</div>{% endfor %}
+          <div class="small muted" style="margin-top:6px">gold docs: {{ r.relevant_doc_ids|join(', ') }} · relevancy {{ '%.2f'|format(s.answer_relevancy) }} · MRR {{ '%.2f'|format(s.mrr) }}</div></div>
+      </div>
+      <label style="margin-top:14px">Retrieved context</label>
+      {% for c in r.contexts %}<div class="ctx {{ 'gold' if c.gold_doc else '' }} {{ '' if c.useful else 'useless' }}">
+        <div class="meta"><b>#{{ c.rank }}</b> {{ c.chunk_id }} · {{ c.title }} · score {{ c.score }}
+          {% if c.gold_doc %}<span class="chip good">gold doc</span>{% endif %}{% if c.useful %}<span class="chip good">useful</span>{% else %}<span class="chip bad">not useful</span>{% endif %}</div>
+        {{ c.text }}</div>{% endfor %}
+    </div>
+  </details>{% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}<script>
+document.getElementById('flt').addEventListener('change', e => {
+  document.querySelectorAll('details.q').forEach(d => {
+    const v = e.target.value; let show = true;
+    if (v==='miss') show = +d.dataset.hit === 0; if (v==='low') show = +d.dataset.cor < .5;
+    d.style.display = show ? '' : 'none';
+  });
+});
+</script>{% endblock %}

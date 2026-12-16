@@ -1,0 +1,58 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>RAG Evaluation Dashboard</h1>
+{% if not b %}
+<div class="card empty"><p>No benchmark yet.</p><button class="btn" id="bench">Run full benchmark (~30 s)</button>
+<div class="progress" style="max-width:360px;margin:14px auto 0;display:none" id="pw"><div id="pb"></div></div></div>
+{% else %}
+{% set best = b.best_config.retriever %}{% set s = b.retriever_runs.standard[best].aggregate %}{% set h = b.retriever_runs.hard[best].aggregate %}
+<div class="sub">{{ b.corpus.documents }} documents · {{ b.corpus.chunks }} chunks · {{ b.eval_sets.standard }} standard + {{ b.eval_sets.hard }} hard questions ·
+ best retriever <b>{{ best }}</b> · <a href="#" id="bench">re-run benchmark</a> <span id="bstat" class="muted"></span></div>
+<div class="grid g5">
+  <div class="card kpi"><div class="l">RAGAS score</div><div class="v">{{ '%.2f'|format(s.ragas_score) }}</div><div class="s">hard set: {{ '%.2f'|format(h.ragas_score) }}</div></div>
+  <div class="card kpi"><div class="l">Hit@5</div><div class="v">{{ s['hit@5']|pct }}</div><div class="s">hard set: {{ h['hit@5']|pct }}</div></div>
+  <div class="card kpi"><div class="l">MRR</div><div class="v">{{ '%.3f'|format(s.mrr) }}</div><div class="s">hard set: {{ '%.3f'|format(h.mrr) }}</div></div>
+  <div class="card kpi"><div class="l">Context recall</div><div class="v">{{ '%.2f'|format(s.context_recall) }}</div><div class="s">hard set: {{ '%.2f'|format(h.context_recall) }}</div></div>
+  <div class="card kpi"><div class="l">Answer correctness</div><div class="v">{{ '%.2f'|format(s.answer_correctness) }}</div><div class="s">hard set: {{ '%.2f'|format(h.answer_correctness) }}</div></div>
+</div>
+
+<div class="grid g2 section">
+  <div class="card"><h2>Retriever leaderboard</h2>
+    <table><tr><th>#</th><th>Retriever</th><th class="n">Std RAGAS</th><th class="n">Hard RAGAS</th><th class="n">Hard Hit@5</th><th class="n">Hard MRR</th></tr>
+    {% for r, score in b.ranking %}{% set a1 = b.retriever_runs.standard[r].aggregate %}{% set a2 = b.retriever_runs.hard[r].aggregate %}
+    <tr class="{{ 'hl' if r == best }}"><td>{{ loop.index }}</td><td><b>{{ r }}</b></td>
+      <td class="n">{{ a1.ragas_score|round(3) }}</td><td class="n">{{ a2.ragas_score|round(3) }}</td>
+      <td class="n"><span class="chip {{ a2['hit@5']|score_class }}">{{ '%.2f'|format(a2['hit@5']) }}</span></td>
+      <td class="n"><span class="chip {{ a2.mrr|score_class }}">{{ '%.2f'|format(a2.mrr) }}</span></td></tr>{% endfor %}
+    </table></div>
+  <div class="card"><h2>Key findings</h2>
+    {% for f in b.findings[:5] %}<div class="finding {{ f.severity }}"><b>{{ f.title }}.</b> {{ f.text|safe }}</div>{% endfor %}
+  </div>
+</div>
+
+<div class="card section"><h2>Retrieval quality</h2><img class="chart" src="/figures/retriever_comparison.png"></div>
+<div class="grid g2 section">
+  <div class="card"><h2>RAGAS response metrics</h2><img class="chart" src="/figures/ragas_metrics.png"></div>
+  <div class="card"><h2>Chunking sweep</h2><img class="chart" src="/figures/chunk_sweep.png"></div>
+</div>
+<div class="card section"><h2>Hit rate as k grows</h2><img class="chart" src="/figures/hit_at_k.png"></div>
+<div class="card section"><h2>Recommendations</h2>
+  <table><tr><th>Priority</th><th>Action</th><th>Why</th><th>How</th></tr>
+  {% for r in b.recommendations %}<tr><td><span class="badge {{ r.priority }}">{{ r.priority }}</span></td><td><b>{{ r.title }}</b></td><td>{{ r.why }}</td><td class="small">{{ r.how }}</td></tr>{% endfor %}</table>
+</div>
+<div class="grid g2 section">
+  <div class="card"><h2>Metric sanity check</h2><img class="chart" src="/figures/metric_validation.png"></div>
+  <div class="card"><h2>Reranker training</h2><img class="chart" src="/figures/reranker_training.png"></div>
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script>
+document.getElementById('bench')?.addEventListener('click', async e => {
+  e.preventDefault(); const st = document.getElementById('bstat'); const pw = document.getElementById('pw');
+  if (st) st.textContent = '· running…'; if (pw) pw.style.display='block';
+  const {job_id} = await (await fetch('/api/benchmark',{method:'POST',body:'{}'})).json();
+  let t=0; const iv=setInterval(()=>{t=Math.min(t+3,95); const pb=document.getElementById('pb'); if(pb) pb.style.width=t+'%'},900);
+  const j = await pollJob(job_id, ()=>{}); clearInterval(iv);
+  if (j.status==='finished') location.reload(); else alert('Benchmark failed: '+j.error);
+});
+</script>{% endblock %}
